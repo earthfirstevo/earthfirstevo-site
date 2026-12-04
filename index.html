@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <!-- Browser title & description -->
-  <title>EarthFirst Evo — Environmental Property Documentation</title>
-  <meta name="description" content="EarthFirst Evo visits your property, observes conditions across the site, and builds a documented record that grows over time. Every property begins with an assessment and your first Integrated Deliverable Package (IDP)." />
+  <title>EarthFirst — Understand the Conditions. Make Informed Decisions.</title>
+  <meta name="description" content="EarthFirst helps individuals and organizations understand what is happening within their environment and operations, what the available evidence establishes, and what remains necessary to make an informed decision." />
+  <meta name="robots" content="index,follow" />
 
   <!-- Canonical -->
   <link rel="canonical" href="https://www.earthfirstevo.com/" />
@@ -14,25 +16,42 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233A6B47'/><circle cx='16' cy='16' r='8' fill='%23F7F4EF'/><circle cx='16' cy='16' r='5' fill='%233A6B47'/></svg>" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233A6B47'/><circle cx='16' cy='16' r='8' fill='%23F7F4EF'/><circle cx='16' cy='16' r='5' fill='%233A6B47'/></svg>" />
 
-  <!-- Open Graph — controls link previews in email, iMessage, Slack, LinkedIn -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.earthfirstevo.com/" />
-  <meta property="og:site_name" content="EarthFirst Evo" />
-  <meta property="og:title" content="EarthFirst Evo — Environmental Property Documentation" />
-  <meta property="og:description" content="EarthFirst Evo documents environmental conditions across your property over time. Farms, nurseries, conservation land, municipalities. Every property begins with an assessment and your first Integrated Deliverable Package (IDP)." />
+  <meta property="og:site_name" content="EarthFirst" />
+  <meta property="og:title" content="EarthFirst — Understand the Conditions. Make Informed Decisions." />
+  <meta property="og:description" content="Environmental and operational intelligence for people and organizations who need to understand what the evidence establishes before making a decision." />
   <meta property="og:image" content="https://www.earthfirstevo.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="EarthFirst Evo — Environmental Property Documentation" />
+  <meta property="og:image:alt" content="EarthFirst — Understand the conditions. Make informed decisions." />
 
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="EarthFirst Evo — Environmental Property Documentation" />
-  <meta name="twitter:description" content="EarthFirst Evo documents environmental conditions across your property over time. Every property begins with an assessment and your first Integrated Deliverable Package (IDP)." />
+  <meta name="twitter:title" content="EarthFirst — Understand the Conditions. Make Informed Decisions." />
+  <meta name="twitter:description" content="Environmental and operational intelligence. What the evidence establishes, and what remains necessary to decide." />
   <meta name="twitter:image" content="https://www.earthfirstevo.com/og-image.png" />
 
-  <!-- Theme color (browser chrome on mobile) -->
   <meta name="theme-color" content="#3A6B47" />
+
+  <!-- Structured data: organization only. No prices, no offers, no unsupported claims. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "EarthFirst",
+    "url": "https://www.earthfirstevo.com/",
+    "email": "contact@earthfirstevo.com",
+    "description": "EarthFirst helps individuals and organizations understand environmental conditions, operational circumstances and the evidence necessary to make informed decisions.",
+    "knowsAbout": [
+      "Environmental Intelligence",
+      "Operational Intelligence",
+      "Decision support",
+      "Environmental documentation"
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,6 +87,28 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 0 0 6px 0;
+      font-size: 14px;
+      z-index: 200;
+    }
+    .skip-link:focus { left: 0; }
+
     /* ── NAV ── */
     nav {
       position: fixed;
@@ -92,9 +133,7 @@
       letter-spacing: -0.01em;
     }
 
-    .nav-wordmark span {
-      color: var(--accent);
-    }
+    .nav-wordmark span { color: var(--accent); }
 
     .btn-primary {
       display: inline-block;
@@ -133,19 +172,10 @@
     .btn-outline:hover { background: var(--accent-lt); }
 
     /* ── SECTIONS ── */
-    section {
-      padding: 96px 32px;
-    }
+    section { padding: 96px 32px; }
 
-    .container {
-      max-width: var(--max);
-      margin: 0 auto;
-    }
-
-    .container-wide {
-      max-width: var(--max-wide);
-      margin: 0 auto;
-    }
+    .container { max-width: var(--max); margin: 0 auto; }
+    .container-wide { max-width: var(--max-wide); margin: 0 auto; }
 
     /* ── HERO ── */
     #hero {
@@ -171,7 +201,7 @@
       line-height: 1.15;
       color: var(--text);
       letter-spacing: -0.02em;
-      max-width: 700px;
+      max-width: 760px;
       margin-bottom: 28px;
     }
 
@@ -179,7 +209,7 @@
       font-size: 18px;
       line-height: 1.75;
       color: var(--text-mid);
-      max-width: 580px;
+      max-width: 620px;
       margin-bottom: 44px;
     }
 
@@ -205,8 +235,8 @@
       margin-bottom: 40px;
     }
 
-    /* ── PROBLEM ── */
-    #problem {
+    /* ── STATEMENT BAND ── */
+    #why {
       background: var(--bg-alt);
       padding: 80px 32px;
     }
@@ -217,17 +247,13 @@
       font-weight: 400;
       line-height: 1.65;
       color: var(--text);
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       text-align: center;
       font-style: italic;
     }
 
-    /* ── WHAT WE DO ── */
-    #what {
-      background: var(--bg);
-    }
-
+    /* ── SECTION HEADINGS ── */
     .section-label {
       font-family: var(--sans);
       font-size: 11px;
@@ -252,10 +278,111 @@
       font-size: 17px;
       line-height: 1.8;
       color: var(--text-mid);
-      max-width: 620px;
+      max-width: 640px;
     }
 
-    .idp-callout {
+    /* ── SERVICES ── */
+    #services { background: var(--bg); }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .svc-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .svc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .svc-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .svc-lede {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .svc-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-mid);
+      flex: 1;
+    }
+
+    .svc-meta {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── BOUNDARY ── */
+    #boundary { background: var(--bg-alt); }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 44px;
+    }
+
+    .split-col {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px 28px;
+    }
+
+    .split-col.paid {
+      border-color: var(--accent);
+      box-shadow: 0 4px 24px rgba(58, 107, 71, 0.1);
+    }
+
+    .split-head {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .split-col.paid .split-head { color: var(--accent); }
+
+    .split-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .split-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-mid);
+    }
+
+    .callout {
       margin-top: 36px;
       padding: 28px 32px;
       background: var(--accent-lt);
@@ -264,48 +391,136 @@
       font-size: 16px;
       line-height: 1.75;
       color: var(--text-mid);
-      max-width: 620px;
     }
 
-    .idp-callout strong {
-      color: var(--accent);
-      font-weight: 500;
+    .callout strong { color: var(--accent); font-weight: 500; }
+
+    /* ── HOW IT WORKS ── */
+    #how { background: var(--bg); }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 48px;
     }
 
-    /* ── WHY CONTINUITY ── */
-    #continuity {
-      background: var(--bg-alt);
-      text-align: center;
-    }
-
-    .continuity-statements {
+    .flow-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
-      gap: 48px;
-      max-width: 560px;
-      margin: 0 auto;
     }
 
-    .continuity-statement {
+    .flow-num {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .flow-label {
       font-family: var(--serif);
-      font-size: clamp(20px, 2.5vw, 24px);
-      font-weight: 400;
+      font-size: 17px;
+      font-weight: 500;
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.35;
+      margin-bottom: 10px;
     }
 
-    .continuity-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      margin: 0 auto 0;
+    .flow-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-mid);
     }
 
-    /* ── WHO WE WORK WITH ── */
-    #who {
-      background: var(--bg);
+    /* ── ENGAGEMENTS ── */
+    #engagements { background: var(--bg-alt); }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
     }
+
+    .tier-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tier-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .tier-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-mid);
+      flex: 1;
+    }
+
+    .tier-meta {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-note {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-mid);
+      max-width: 640px;
+      margin-top: 28px;
+      font-style: italic;
+      font-family: var(--serif);
+    }
+
+    /* ── LIVE ── */
+    #live {
+      background: var(--accent-lt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 32px;
+    }
+
+    .live-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+
+    .live-inner .section-heading { margin-bottom: 18px; }
+
+    .live-inner .section-body { margin: 0 auto; }
+
+    .live-status {
+      display: inline-block;
+      margin-top: 26px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 16px;
+    }
+
+    /* ── WHO ── */
+    #who { background: var(--bg); }
 
     .who-grid {
       display: grid;
@@ -323,16 +538,9 @@
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .who-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
+    .who-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 
-    .who-icon {
-      font-size: 28px;
-      margin-bottom: 10px;
-      display: block;
-    }
+    .who-icon { font-size: 28px; margin-bottom: 10px; display: block; }
 
     .who-label {
       font-size: 14px;
@@ -341,69 +549,6 @@
       letter-spacing: 0.01em;
     }
 
-    /* ── WAYS TO START ── */
-    #ways {
-      background: var(--bg-alt);
-    }
-
-    .tier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 48px;
-    }
-
-    .tier-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 36px 28px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .tier-card.featured {
-      border-color: var(--accent);
-      box-shadow: 0 4px 24px rgba(58, 107, 71, 0.1);
-    }
-
-    .tier-name {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .tier-price {
-      font-size: 32px;
-      font-weight: 300;
-      color: var(--accent);
-      font-family: var(--sans);
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    .tier-desc {
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--text-mid);
-      margin-bottom: 28px;
-      flex: 1;
-    }
-
-    .tier-link {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tier-link:hover { text-decoration: underline; }
-
     /* ── ACCEPTING ── */
     #accepting {
       background: var(--bg-dark);
@@ -411,20 +556,18 @@
       text-align: center;
     }
 
-    #accepting .section-label {
-      color: rgba(255,255,255,0.45);
-    }
+    #accepting .section-label { color: rgba(255,255,255,0.45); }
 
     #accepting .section-heading {
       color: var(--white);
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto 24px;
     }
 
     #accepting .section-body {
       color: rgba(255,255,255,0.65);
       margin: 0 auto 40px;
-      max-width: 520px;
+      max-width: 560px;
     }
 
     .btn-light {
@@ -439,23 +582,58 @@
       text-decoration: none;
       letter-spacing: 0.01em;
       transition: opacity 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-light:hover { opacity: 0.88; }
 
-    /* ── CONTACT ── */
-    #contact {
-      background: var(--bg);
+    /* ── INTAKE ── */
+    #intake { background: var(--bg); }
+
+    .intake-inner { max-width: 620px; margin: 0 auto; }
+
+    .intake-sub {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-top: -12px;
+      margin-bottom: 12px;
     }
 
-    .contact-inner {
-      max-width: 560px;
-      margin: 0 auto;
+    .sent-banner {
+      display: none;
+      background: var(--accent-lt);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 28px 0 0;
+      font-size: 15px;
+      color: var(--text-mid);
     }
 
-    .form-group {
-      margin-bottom: 20px;
+    .sent-banner strong { color: var(--accent); }
+
+    .q-block {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      margin-top: 28px;
     }
+
+    .q-block:first-of-type { border-top: none; padding-top: 0; margin-top: 32px; }
+
+    .q-num {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .form-group { margin-bottom: 20px; }
 
     .form-group label {
       display: block;
@@ -485,14 +663,47 @@
 
     .form-group input:focus,
     .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
+    .form-group textarea:focus { border-color: var(--accent); }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
     }
 
-    .form-group textarea {
-      resize: vertical;
-      min-height: 120px;
+    .hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.6;
     }
+
+    .radio-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .radio-opt:hover { border-color: var(--accent); }
+
+    .radio-opt input { accent-color: var(--accent); width: auto; margin: 0; }
 
     .form-note {
       font-size: 13px;
@@ -500,6 +711,7 @@
       margin-top: 16px;
       font-style: italic;
       font-family: var(--serif);
+      line-height: 1.7;
     }
 
     /* ── FOOTER ── */
@@ -528,297 +740,267 @@
       font-size: 13px;
       color: var(--text-muted);
       text-align: right;
+      line-height: 1.8;
     }
 
-    .footer-right a {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
+    .footer-right a { color: var(--text-muted); text-decoration: none; }
     .footer-right a:hover { color: var(--accent); }
 
-    /* ── PROCESS FLOW ── */
-    .process-flow {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .process-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      padding: 16px 24px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--white);
-      text-align: center;
-    }
-
-    .process-step-accent {
-      border-color: var(--accent);
-      background: var(--accent-lt);
-    }
-
-    .process-step-soft {
-      border: 1px dashed var(--border);
-      background: transparent;
-    }
-
-    .process-step-num {
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .process-step-soft .process-step-num { color: var(--text-muted); }
-
-    .process-step-label {
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .process-step-soft .process-step-label { color: var(--text-muted); }
-    .process-step-accent .process-step-label { color: var(--accent); }
-
-    .process-arrow {
-      font-size: 18px;
-      line-height: 1;
+    .privacy-line {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
       color: var(--text-muted);
-      padding: 10px 0;
+      opacity: 0.85;
     }
 
     /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .svc-grid { grid-template-columns: 1fr; }
+      .flow-grid { grid-template-columns: 1fr 1fr; }
+      .tier-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     @media (max-width: 768px) {
       nav { padding: 0 20px; }
       section { padding: 72px 20px; }
       #hero { padding: 140px 20px 80px; }
-      #problem { padding: 64px 20px; }
+      #why { padding: 64px 20px; }
+      #live { padding: 56px 20px; }
 
-      .who-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .split-grid { grid-template-columns: 1fr; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .flow-grid { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: repeat(2, 1fr); }
+      .field-row { grid-template-columns: 1fr; }
 
-      .tier-grid {
-        grid-template-columns: 1fr;
-      }
-
-      footer {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 28px 20px;
-      }
-
+      footer { flex-direction: column; align-items: flex-start; padding: 28px 20px; }
       .footer-right { text-align: left; }
     }
 
     @media (max-width: 480px) {
-      .who-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero-cta-group {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .hero-cta-group { flex-direction: column; align-items: flex-start; }
+      .nav-wordmark { font-size: 16px; }
+      nav .btn-primary { padding: 8px 14px; font-size: 13px; }
     }
   </style>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- NAV -->
   <nav>
     <a href="#" class="nav-wordmark">EarthFirst <span>Evo</span></a>
-    <a href="#contact" class="btn-primary">Start your IDP →</a>
+    <a href="#intake" class="btn-primary" data-ef="nav_intake">What are you trying to understand?</a>
   </nav>
+
+  <main id="main">
 
   <!-- HERO -->
   <section id="hero">
     <div class="container">
-      <p class="hero-eyebrow">Environmental Property Documentation</p>
-      <h1 class="hero-headline">We help you understand what's happening on your property.</h1>
-      <p class="hero-sub">We visit your property, document what we find, and build a record that grows with each return. Over time, that record becomes the environmental history of your property.</p>
+      <p class="hero-eyebrow">Environmental and Operational Intelligence</p>
+      <h1 class="hero-headline">Understand the conditions. Make informed decisions.</h1>
+      <p class="hero-sub">EarthFirst helps individuals and organizations understand what is happening within their environment and operations, what the available evidence establishes, and what remains necessary to make an informed decision.</p>
       <div class="hero-cta-group">
-        <a href="#contact" class="btn-primary">Start your IDP →</a>
-        <span class="hero-note">Your property record begins here.</span>
+        <a href="#intake" class="btn-primary" data-ef="hero_intake">What are you trying to understand?</a>
+        <a href="#how" class="btn-outline" data-ef="hero_how">See how it works</a>
       </div>
+      <p class="hero-note">No account required. A written response follows.</p>
     </div>
   </section>
 
-  <!-- PROBLEM -->
-  <section id="problem">
+  <!-- STATEMENT -->
+  <section id="why">
     <div class="container">
-      <p class="problem-text">Environmental changes happen gradually. Drainage shifts. Moisture patterns move. Vegetation stress develops before you notice it. Most properties have no record of how conditions looked before something changed — and no documentation when it matters.</p>
+      <p class="problem-text">Conditions change before anyone documents them. Drainage shifts. Moisture patterns move. Work stalls between people and systems. Decisions get made on impressions, and the evidence that would have changed them is never gathered.</p>
     </div>
   </section>
 
-  <!-- WHAT WE DO -->
-  <section id="what">
-    <div class="container">
-      <p class="section-label">What We Do</p>
+  <!-- THREE INTELLIGENCE SERVICES -->
+  <section id="services">
+    <div class="container-wide">
+      <p class="section-label">Three Kinds of Understanding</p>
       <div class="divider"></div>
-      <h2 class="section-heading">A documented record of your property, built over time.</h2>
-      <p class="section-body">We visit your property, observe conditions across the site, and produce a structured record of what we find. Each return visit adds to that record. Over time, a clear picture of your property's environmental history takes shape.</p>
-      <div class="idp-callout">
-        Every property record begins with an <strong>IDP</strong> — your <strong>Integrated Deliverable Package</strong>: the professional documentation you receive after we assess your property. It is a structured record that grows with each return visit, becoming the environmental history of your property over time.
+      <h2 class="section-heading">What EarthFirst helps you understand.</h2>
+      <p class="section-body">Different questions require different evidence. We begin by establishing which of these your question actually is.</p>
+
+      <div class="svc-grid">
+
+        <div class="svc-card">
+          <h3 class="svc-title">Operational Intelligence</h3>
+          <p class="svc-lede">Understanding how your organization actually works.</p>
+          <p class="svc-desc">We identify operational constraints, dependencies, workflow limitations, opportunities for improvement, and the evidence needed to determine whether an intervention is worthwhile. The work is oriented to how your operation is organized, and can be carried out without anyone visiting your site.</p>
+          <p class="svc-meta">No physical deployment required</p>
+        </div>
+
+        <div class="svc-card">
+          <h3 class="svc-title">Environmental Intelligence</h3>
+          <p class="svc-lede">Understanding what is happening at a particular location, and how conditions are changing.</p>
+          <p class="svc-desc">We establish what the available evidence shows for a specific place, and what it does not. The appropriate resolution depends on existing coverage, the evidence already available, and whether direct observation is required.</p>
+          <p class="svc-meta">Resolution depends on coverage and evidence</p>
+        </div>
+
+        <div class="svc-card">
+          <h3 class="svc-title">Advision</h3>
+          <p class="svc-lede">Understanding what the evidence means for a decision you are facing.</p>
+          <p class="svc-desc">EarthFirst interprets and clarifies before providing guidance, distinguishing what is established from what remains uncertain. The purpose is to support informed agency, not to make the decision for you.</p>
+          <p class="svc-meta">Interpretation before guidance</p>
+        </div>
+
       </div>
-      <a href="/illustrative-deliverable" class="btn-outline" style="margin-top: 24px; display: inline-flex;">See an Illustrative Deliverable →</a>
     </div>
   </section>
 
-  <!-- EARTHFIRST FOCUS -->
-  <section id="focus">
-    <div class="container">
-      <p class="section-label">EarthFirst Focus</p>
+  <!-- PUBLIC UNDERSTANDING vs DECISION-RELEVANT INTELLIGENCE -->
+  <section id="boundary">
+    <div class="container-wide">
+      <p class="section-label">Public Understanding and Paid Intelligence</p>
       <div class="divider"></div>
-      <h2 class="section-heading">We help make what you do easier.</h2>
-      <p class="section-body">Beyond documenting your property, we can help you run it. EarthFirst Focus is our operational service for organizations that want an extra set of hands and eyes on the work that matters.</p>
-      <p class="section-body" style="margin-top: 20px;">We take the time to understand what your organization actually does day to day. What can be handled remotely. What genuinely needs a person present. Where work stalls. And how much of it can be streamlined so you can focus on what only you can do.</p>
-      <div class="idp-callout">
-        Think of it as a <strong>resume</strong> of what we can do for you. You look it over and decide if there's a fit. No pressure, no pitch — just a clear picture of how we can help, and you choose what makes sense for your organization.
+      <h2 class="section-heading">Some understanding is public. Some requires work.</h2>
+
+      <div class="split-grid">
+        <div class="split-col">
+          <h3 class="split-head">Public Understanding</h3>
+          <p class="split-tag">Available without engagement</p>
+          <p class="split-body">General environmental and operational understanding, reporting, education and interpretation that can responsibly be made available without undertaking client-specific intelligence work. It is useful, and it is not the same thing as an answer about your situation.</p>
+        </div>
+        <div class="split-col paid">
+          <h3 class="split-head">Decision-Relevant Intelligence</h3>
+          <p class="split-tag">Prepared around your circumstances</p>
+          <p class="split-body">Specific interpretation, evidence investigation and intelligence prepared around your circumstances, requirements or decisions. It is prepared for one situation, by someone accountable for what it says.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        Paid intelligence is different in its <strong>purpose and resolution</strong>, not simply greater in quantity. What EarthFirst knows in general is public. What EarthFirst establishes about your operation, your property, or your decision is the work you are paying for.
+      </div>
+
+      <p class="section-body" style="margin-top: 28px;">Not every question requires a service. Where EarthFirst already holds the answer, or holds no evidence at all, we will say so rather than propose work.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container-wide">
+      <p class="section-label">What Happens After You Write</p>
+      <div class="divider"></div>
+      <h2 class="section-heading">A written response, not an appointment.</h2>
+      <p class="section-body">The process does not end in a scheduled call. It ends in something you can read and keep.</p>
+
+      <div class="flow-grid">
+
+        <div class="flow-card">
+          <p class="flow-num">01</p>
+          <p class="flow-label">You describe the requirement</p>
+          <p class="flow-text">Four questions. No account, no calendar, no sales call.</p>
+        </div>
+
+        <div class="flow-card">
+          <p class="flow-num">02</p>
+          <p class="flow-label">We review what we hold</p>
+          <p class="flow-text">Existing coverage, available evidence, and whether direct observation is required.</p>
+        </div>
+
+        <div class="flow-card">
+          <p class="flow-num">03</p>
+          <p class="flow-label">You receive a written response</p>
+          <p class="flow-text">What we understand of your requirement, what we can responsibly clarify, and what remains unknown.</p>
+        </div>
+
+        <div class="flow-card">
+          <p class="flow-num">04</p>
+          <p class="flow-label">A next step, only if warranted</p>
+          <p class="flow-text">Where a service is appropriate, its scope and price are stated with the response.</p>
+        </div>
+
+      </div>
+
+      <div class="callout">
+        This response is <strong>prepared and reviewed by a person</strong>. It is not automated and not instantaneous. Where EarthFirst cannot responsibly clarify your question, the response will say so and will not propose a service.
       </div>
     </div>
   </section>
 
-  <!-- WHY CONTINUITY -->
-  <section id="continuity">
-    <div class="container">
-      <p class="section-label">Why Continuity Matters</p>
-      <div class="continuity-statements">
-        <p class="continuity-statement">Environmental conditions change gradually.</p>
-        <div class="continuity-dot"></div>
-        <p class="continuity-statement">One observation rarely tells the whole story.</p>
-        <div class="continuity-dot"></div>
-        <p class="continuity-statement">Documentation becomes more valuable over time.</p>
+  <!-- ENGAGEMENTS -->
+  <section id="engagements">
+    <div class="container-wide">
+      <p class="section-label">Engagements</p>
+      <div class="divider"></div>
+      <h2 class="section-heading">Ways to begin.</h2>
+      <p class="section-body">These are the forms an engagement can take. Which one is appropriate depends on your question, and is confirmed in the written response.</p>
+
+      <div class="tier-grid">
+
+        <div class="tier-card">
+          <p class="tier-name">Snapshot Assessment</p>
+          <p class="tier-desc">A first documented record of a specific location. We visit, establish a baseline, and give you something to build on. Every longer environmental engagement begins here.</p>
+          <p class="tier-meta">Single visit</p>
+        </div>
+
+        <div class="tier-card">
+          <p class="tier-name">Advision Brief</p>
+          <p class="tier-desc">A bounded written brief on a specific decision already in front of you. It states what the evidence supports, what it does not, and what would need to be established before the decision can be made.</p>
+          <p class="tier-meta">Written brief</p>
+        </div>
+
+        <div class="tier-card">
+          <p class="tier-name">Operational Intelligence Assessment</p>
+          <p class="tier-desc">A structured evaluation of how your organization actually works: what can be done remotely, what genuinely requires a person present, where the workflow stalls, and how large an intervention would be.</p>
+          <p class="tier-meta">Written assessment</p>
+        </div>
+
+        <div class="tier-card">
+          <p class="tier-name">Operational Intelligence Focus</p>
+          <p class="tier-desc">Ongoing operational intelligence for organizations that want a continuing view rather than a single assessment. Understanding maintained as the operation changes.</p>
+          <p class="tier-meta">Ongoing</p>
+        </div>
+
+        <div class="tier-card">
+          <p class="tier-name">30-Day Environmental Intelligence</p>
+          <p class="tier-desc">Documentation across a 30-day period, returning at intervals to observe how conditions change rather than capturing a single moment.</p>
+          <p class="tier-meta">Thirty days</p>
+        </div>
+
+        <div class="tier-card">
+          <p class="tier-name">90-Day Environmental Intelligence</p>
+          <p class="tier-desc">Documentation across a 90-day period, capturing seasonal and recurring patterns that a shorter engagement cannot establish.</p>
+          <p class="tier-meta">Ninety days</p>
+        </div>
+
       </div>
+
+      <p class="price-note">Pricing is provided with your written response, once the requirement is understood. We do not quote before we know what the question is.</p>
     </div>
   </section>
 
-  <!-- WHO WE WORK WITH -->
+  <!-- WHO -->
   <section id="who">
     <div class="container">
       <p class="section-label">Who We Work With</p>
       <div class="divider"></div>
-      <h2 class="section-heading">Properties of all kinds, held by people who care about them.</h2>
+      <h2 class="section-heading">Organizations and properties of all kinds, held by people who care about them.</h2>
       <div class="who-grid">
-        <div class="who-card">
-          <span class="who-icon">🌾</span>
-          <span class="who-label">Farms</span>
-        </div>
-        <div class="who-card">
-          <span class="who-icon">🌱</span>
-          <span class="who-label">Nurseries</span>
-        </div>
-        <div class="who-card">
-          <span class="who-icon">🍇</span>
-          <span class="who-label">Vineyards</span>
-        </div>
-        <div class="who-card">
-          <span class="who-icon">🏛</span>
-          <span class="who-label">Municipalities</span>
-        </div>
-        <div class="who-card">
-          <span class="who-icon">🌲</span>
-          <span class="who-label">Conservation Land</span>
-        </div>
-        <div class="who-card">
-          <span class="who-icon">⚡</span>
-          <span class="who-label">Infrastructure</span>
-        </div>
-        <div class="who-card">
-          <span class="who-icon">🏢</span>
-          <span class="who-label">Commercial Property</span>
-        </div>
-        <div class="who-card">
-          <span class="who-icon">🤝</span>
-          <span class="who-label">Community Organizations</span>
-        </div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🌾</span><span class="who-label">Farms</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🌱</span><span class="who-label">Nurseries</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🍇</span><span class="who-label">Vineyards</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🏛</span><span class="who-label">Municipalities</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🌲</span><span class="who-label">Conservation Land</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">⚡</span><span class="who-label">Infrastructure</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🏢</span><span class="who-label">Commercial Operations</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🤝</span><span class="who-label">Community Organizations</span></div>
       </div>
     </div>
   </section>
 
-  <!-- THE PROCESS -->
-  <section id="process" style="padding: 80px 32px; background: var(--bg);">
-    <div class="container">
-      <p class="section-label" style="text-align:center;">The Process</p>
-      <div class="divider" style="margin-left:auto; margin-right:auto;"></div>
-      <h2 class="section-heading" style="text-align:center; max-width: 640px; margin-left:auto; margin-right:auto;">The assessment is the service. The documentation is what you receive.</h2>
-      <p class="section-body" style="text-align:center; margin: 0 auto 48px;">A simple, repeatable workflow that builds your property's environmental record over time.</p>
-
-      <div class="process-flow">
-        <div class="process-step">
-          <div class="process-step-num">1</div>
-          <div class="process-step-label">Assessment</div>
-        </div>
-        <div class="process-arrow" aria-hidden="true">↓</div>
-
-        <div class="process-step">
-          <div class="process-step-num">2</div>
-          <div class="process-step-label">Documentation</div>
-        </div>
-        <div class="process-arrow" aria-hidden="true">↓</div>
-
-        <div class="process-step process-step-accent">
-          <div class="process-step-num">3</div>
-          <div class="process-step-label">Integrated Deliverable Package</div>
-        </div>
-        <div class="process-arrow" aria-hidden="true">↓</div>
-
-        <div class="process-step">
-          <div class="process-step-num">4</div>
-          <div class="process-step-label">Continuity</div>
-        </div>
-        <div class="process-arrow" aria-hidden="true">↓</div>
-
-        <div class="process-step process-step-soft">
-          <div class="process-step-num">5</div>
-          <div class="process-step-label">Growing Environmental Record</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHERE YOUR PROPERTY RECORD BEGINS -->
-  <section id="ways">
-    <div class="container-wide">
-      <p class="section-label">Assessments &amp; Documentation</p>
-      <div class="divider"></div>
-      <h2 class="section-heading">Schedule an assessment. Receive a documented environmental record.</h2>
-      <p class="section-body" style="margin-bottom: 12px;">Every assessment produces an Integrated Deliverable Package (IDP) — the professional documentation of your property. Longer engagements simply mean more visits, more observation, and a more complete record over time.</p>
-      <div class="tier-grid">
-
-        <div class="tier-card">
-          <p class="tier-name">Initial Property Assessment</p>
-          <p class="tier-price">$500</p>
-          <p class="tier-desc">We visit your property, establish a documented environmental baseline, and deliver your first Integrated Deliverable Package (IDP). This becomes the starting point for your property's environmental record.</p>
-          <a href="#contact" class="tier-link">Get started →</a>
-        </div>
-
-        <div class="tier-card featured">
-          <p class="tier-name">30-Day Continuity Assessment</p>
-          <p class="tier-price">$5,000</p>
-          <p class="tier-desc">We continue documenting your property over a 30-day period, returning at scheduled intervals to observe environmental changes. Each visit expands your property's Integrated Deliverable Package and builds a clearer picture of how conditions evolve over time.</p>
-          <a href="#contact" class="tier-link">Get started →</a>
-        </div>
-
-        <div class="tier-card">
-          <p class="tier-name">90-Day Continuity Assessment</p>
-          <p class="tier-price">$15,000</p>
-          <p class="tier-desc">A comprehensive 90-day documentation program that captures seasonal trends, recurring environmental patterns, and long-term property behavior. The resulting Integrated Deliverable Package becomes a substantial environmental record of your property.</p>
-          <a href="#contact" class="tier-link">Get started →</a>
-        </div>
-
-      </div>
+  <!-- EARTHFIRST LIVE -->
+  <section id="live">
+    <div class="live-inner">
+      <p class="section-label">EarthFirst Live</p>
+      <h2 class="section-heading">Continuous public reporting is being prepared.</h2>
+      <p class="section-body">EarthFirst Live will provide a continuous public view of environmental conditions, reporting, interpretation and education. It is not broadcasting yet. Nothing on this site depends on it, and no engagement requires it.</p>
+      <span class="live-status">In preparation</span>
     </div>
   </section>
 
@@ -826,70 +1008,203 @@
   <section id="accepting">
     <div class="container">
       <p class="section-label">Availability</p>
-      <h2 class="section-heading">Currently Accepting New Properties</h2>
-      <p class="section-body">EarthFirst works with a limited number of properties at a time to maintain documentation quality. Reach out and tell us about your property. We'll confirm fit and discuss how to begin.</p>
-      <a href="#contact" class="btn-light">Start the Conversation →</a>
+      <h2 class="section-heading">Currently accepting new inquiries</h2>
+      <p class="section-body">EarthFirst works with a limited number of engagements at a time. Tell us what you are trying to understand, and we will confirm whether we can help.</p>
+      <a href="#intake" class="btn-light" data-ef="accepting_intake">Start with a question →</a>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-inner">
-      <p class="section-label">Get in Touch</p>
+  <!-- INTAKE -->
+  <section id="intake">
+    <div class="intake-inner">
+      <p class="section-label">Intake</p>
       <div class="divider"></div>
-      <h2 class="section-heading">Tell us about your property.</h2>
-      <p style="margin-top: -12px; margin-bottom: 36px; font-family: var(--serif); font-size: 17px; font-style: italic; color: var(--text-mid); line-height: 1.7;">Every property begins somewhere. Tell us about yours, and we'll discuss the right place to start.</p>
+      <h2 class="section-heading">What are you trying to understand?</h2>
+      <p class="intake-sub">Four questions. A person reads every response.</p>
+
+      <div class="sent-banner" id="sent-banner">
+        <strong>Received.</strong> Your inquiry has been sent. A written response follows after review.
+      </div>
+
       <form
         action="https://formsubmit.co/contact@earthfirstevo.com"
         method="POST"
+        id="intake-form"
         style="margin-top: 36px;"
       >
-        <!-- Honeypot + no captcha -->
         <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_subject" value="New IDP Inquiry — EarthFirst Evo" />
+        <input type="hidden" name="_subject" value="New EarthFirst inquiry — intake" />
         <input type="hidden" name="_next" value="https://www.earthfirstevo.com?sent=true" />
+        <input type="hidden" name="_template" value="table" />
 
-        <div class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Your name" required />
+        <!-- Q1 -->
+        <div class="q-block">
+          <p class="q-num">Question 1</p>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="understanding">What are you trying to understand?</label>
+            <textarea
+              id="understanding"
+              name="1_what_are_you_trying_to_understand"
+              placeholder="The question you are trying to answer, in your own words."
+              required
+            ></textarea>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="property_type">Property Type</label>
-          <select id="property_type" name="property_type" required>
-            <option value="" disabled selected>Select your property type</option>
-            <option>Farm</option>
-            <option>Nursery</option>
-            <option>Vineyard</option>
-            <option>Municipality</option>
-            <option>Conservation Land</option>
-            <option>Infrastructure</option>
-            <option>Commercial Property</option>
-            <option>Community Organization</option>
-            <option>Other</option>
-          </select>
+        <!-- Q2 -->
+        <div class="q-block">
+          <p class="q-num">Question 2</p>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="about_place">Is this about a specific place?</label>
+            <div class="radio-row" role="radiogroup" aria-labelledby="about_place">
+              <label class="radio-opt"><input type="radio" name="2_is_this_about_a_specific_place" value="Yes" required /> Yes</label>
+              <label class="radio-opt"><input type="radio" name="2_is_this_about_a_specific_place" value="No" /> No</label>
+              <label class="radio-opt"><input type="radio" name="2_is_this_about_a_specific_place" value="Not sure" /> Not sure</label>
+            </div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="message">Tell us about your property</label>
-          <textarea id="message" name="message" placeholder="Location, size, what you're hoping to document..." required></textarea>
+        <!-- Q3 -->
+        <div class="q-block">
+          <p class="q-num">Question 3</p>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="location">Where, if applicable?</label>
+            <input
+              type="text"
+              id="location"
+              name="3_where_if_applicable"
+              placeholder="Street address, town, or property name"
+            />
+            <p class="hint">Leave blank if your question is not about a place. A location does not by itself determine the service.</p>
+          </div>
         </div>
 
-        <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px;">Send →</button>
+        <!-- Q4 -->
+        <div class="q-block">
+          <p class="q-num">Question 4</p>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="decision">What decision are you trying to make?</label>
+            <textarea
+              id="decision"
+              name="4_what_decision_are_you_trying_to_make"
+              placeholder="The decision in front of you, and when you need to make it."
+              required
+            ></textarea>
+          </div>
+        </div>
 
-        <p class="form-note">We'll review your property information and reach out to discuss the next step.</p>
+        <!-- Optional descriptor -->
+        <div class="q-block">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="requirement">Optional — which best describes what you need?</label>
+            <select id="requirement" name="optional_requirement_description">
+              <option value="Not specified" selected>I am not sure yet</option>
+              <option>Understanding how an operation works</option>
+              <option>Understanding a specific place</option>
+              <option>More evidence before deciding</option>
+              <option>Someone to visit the site</option>
+            </select>
+            <p class="hint">We confirm the classification during review. An operational question about a named place is still an operational question.</p>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="q-block">
+          <p class="q-num">Contact</p>
+          <div class="field-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="organization">Organization (optional)</label>
+            <input type="text" id="organization" name="organization" placeholder="Organization or property name" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 32px;">Send →</button>
+
+        <p class="form-note">We use this only to respond to your inquiry. EarthFirst does not hold evidence everywhere: where we hold none bearing on your question, we will tell you.</p>
       </form>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer>
     <a href="#" class="footer-wordmark">EarthFirst <span>Evo</span></a>
     <div class="footer-right">
       <a href="mailto:contact@earthfirstevo.com">contact@earthfirstevo.com</a><br />
-      <span>© 2025 EarthFirst Evo. All rights reserved.</span>
+      <span>© 2026 EarthFirst. All rights reserved.</span>
+      <span class="privacy-line">This site records aggregate page events only. No cookies, no individual tracking, no cross-site identification.</span>
     </div>
   </footer>
+
+  <script>
+    /* ─────────────────────────────────────────────────────────────
+       Aggregate measurement.
+       No cookies. No localStorage. No identifiers. No fingerprinting.
+       Events accumulate in memory and are sent only if a first-party
+       collection endpoint is configured by setting EF_ANALYTICS_ENDPOINT
+       before this script runs. Until then nothing leaves the browser.
+       ───────────────────────────────────────────────────────────── */
+    window.__efEvents = window.__efEvents || [];
+
+    window.efEvent = function (name, detail) {
+      var event = { name: name, at: new Date().toISOString() };
+      if (detail) { event.detail = detail; }
+      window.__efEvents.push(event);
+
+      if (window.EF_ANALYTICS_ENDPOINT && navigator.sendBeacon) {
+        try {
+          navigator.sendBeacon(
+            window.EF_ANALYTICS_ENDPOINT,
+            JSON.stringify(event)
+          );
+        } catch (e) { /* measurement must never break the page */ }
+      }
+    };
+
+    (function () {
+      /* Arrival, with referring host only (never a full referrer URL) */
+      var refHost = 'direct';
+      try {
+        if (document.referrer) { refHost = new URL(document.referrer).hostname || 'direct'; }
+      } catch (e) {}
+      window.efEvent('arrival', { ref: refHost, path: location.pathname });
+
+      /* Confirmation state after a successful submission */
+      if (location.search.indexOf('sent=true') !== -1) {
+        var banner = document.getElementById('sent-banner');
+        if (banner) { banner.style.display = 'block'; }
+        window.efEvent('intake_confirmed');
+      }
+
+      /* Intake initiation, recorded once per page view */
+      var started = false;
+      var form = document.getElementById('intake-form');
+      if (form) {
+        form.addEventListener('focusin', function () {
+          if (!started) { started = true; window.efEvent('intake_started'); }
+        });
+        form.addEventListener('submit', function () {
+          window.efEvent('intake_completed');
+        });
+      }
+
+      /* Outbound intent from calls to action */
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest ? e.target.closest('[data-ef]') : null;
+        if (el) { window.efEvent('offer_link', { source: el.getAttribute('data-ef') }); }
+      });
+    })();
+  </script>
 
 </body>
 </html>
