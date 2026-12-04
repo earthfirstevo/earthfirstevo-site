@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Authoring template. Never published.
+Disallow: /publications/readings/_template.html
+
+Sitemap: https://www.earthfirstevo.com/sitemap.xml

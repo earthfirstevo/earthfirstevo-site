@@ -135,6 +135,18 @@
 
     .nav-wordmark span { color: var(--accent); }
 
+    .nav-right { display: flex; align-items: center; gap: 22px; }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-link:hover { color: var(--accent); }
+
     .btn-primary {
       display: inline-block;
       background: var(--accent);
@@ -549,6 +561,47 @@
       letter-spacing: 0.01em;
     }
 
+    /* ── WHO GROUPS ── */
+    .who-group-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 40px;
+    }
+
+    .who-group-label + .who-grid { margin-top: 16px; }
+
+    /* ── PUBLICATIONS TEASER ── */
+    #publications { background: var(--bg); }
+
+    .pub-teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .pub-teaser {
+      border-left: 2px solid var(--accent);
+      padding: 4px 0 4px 20px;
+    }
+
+    .pub-teaser-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .pub-teaser-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-mid);
+    }
+
     /* ── ACCEPTING ── */
     #accepting {
       background: var(--bg-dark);
@@ -759,10 +812,13 @@
       .svc-grid { grid-template-columns: 1fr; }
       .flow-grid { grid-template-columns: 1fr 1fr; }
       .tier-grid { grid-template-columns: 1fr 1fr; }
+      .pub-teaser-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
       nav { padding: 0 20px; }
+      .nav-right { gap: 14px; }
+      .nav-link { display: none; }
       section { padding: 72px 20px; }
       #hero { padding: 140px 20px 80px; }
       #why { padding: 64px 20px; }
@@ -792,7 +848,10 @@
   <!-- NAV -->
   <nav>
     <a href="#" class="nav-wordmark">EarthFirst <span>Evo</span></a>
-    <a href="#intake" class="btn-primary" data-ef="nav_intake">What are you trying to understand?</a>
+    <div class="nav-right">
+      <a href="/publications/" class="nav-link" data-ef="nav_publications">Publications</a>
+      <a href="#intake" class="btn-primary" data-ef="nav_intake">What are you trying to understand?</a>
+    </div>
   </nav>
 
   <main id="main">
@@ -977,19 +1036,33 @@
 
   <!-- WHO -->
   <section id="who">
-    <div class="container">
+    <div class="container-wide">
       <p class="section-label">Who We Work With</p>
       <div class="divider"></div>
-      <h2 class="section-heading">Organizations and properties of all kinds, held by people who care about them.</h2>
+      <h2 class="section-heading">Organizations and properties of all kinds.</h2>
+      <p class="section-body">Environmental Intelligence is about a place. Operational Intelligence is about how an organization works, and it is not restricted to property or to any industry. If your work can be described, it can be understood.</p>
+
+      <p class="who-group-label">Land, water and public ground</p>
       <div class="who-grid">
         <div class="who-card"><span class="who-icon" aria-hidden="true">🌾</span><span class="who-label">Farms</span></div>
         <div class="who-card"><span class="who-icon" aria-hidden="true">🌱</span><span class="who-label">Nurseries</span></div>
         <div class="who-card"><span class="who-icon" aria-hidden="true">🍇</span><span class="who-label">Vineyards</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🏛</span><span class="who-label">Municipalities</span></div>
         <div class="who-card"><span class="who-icon" aria-hidden="true">🌲</span><span class="who-label">Conservation Land</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🏛</span><span class="who-label">Municipalities</span></div>
         <div class="who-card"><span class="who-icon" aria-hidden="true">⚡</span><span class="who-label">Infrastructure</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🏢</span><span class="who-label">Commercial Operations</span></div>
         <div class="who-card"><span class="who-icon" aria-hidden="true">🤝</span><span class="who-label">Community Organizations</span></div>
+      </div>
+
+      <p class="who-group-label">Operations of any kind, anywhere</p>
+      <div class="who-grid">
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🧾</span><span class="who-label">Service Businesses</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🔧</span><span class="who-label">Skilled Trades</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">⚙️</span><span class="who-label">Manufacturing</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">📦</span><span class="who-label">Distribution</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🏪</span><span class="who-label">Retail</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🏢</span><span class="who-label">Commercial Operations</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">🏠</span><span class="who-label">Independent Businesses</span></div>
+        <div class="who-card"><span class="who-icon" aria-hidden="true">💻</span><span class="who-label">Digital Enterprises</span></div>
       </div>
     </div>
   </section>
@@ -1001,6 +1074,33 @@
       <h2 class="section-heading">Continuous public reporting is being prepared.</h2>
       <p class="section-body">EarthFirst Live will provide a continuous public view of environmental conditions, reporting, interpretation and education. It is not broadcasting yet. Nothing on this site depends on it, and no engagement requires it.</p>
       <span class="live-status">In preparation</span>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="container-wide">
+      <p class="section-label">Publications</p>
+      <div class="divider"></div>
+      <h2 class="section-heading">Public intelligence, published in the open.</h2>
+      <p class="section-body">EarthFirst publishes its environmental and operational understanding as Readings, Briefs and Method Notes. Each one states what it establishes, what it does not, and where the evidence came from.</p>
+
+      <div class="pub-teaser-grid">
+        <div class="pub-teaser">
+          <p class="pub-teaser-name">Readings</p>
+          <p class="pub-teaser-desc">What a body of evidence shows about a place, a condition or an operation, and how confident the reading is.</p>
+        </div>
+        <div class="pub-teaser">
+          <p class="pub-teaser-name">Briefs</p>
+          <p class="pub-teaser-desc">A bounded treatment of one question, written for a decision rather than for interest.</p>
+        </div>
+        <div class="pub-teaser">
+          <p class="pub-teaser-name">Method Notes</p>
+          <p class="pub-teaser-desc">How EarthFirst establishes what it claims: what is measured, what is inferred, and where the limits sit.</p>
+        </div>
+      </div>
+
+      <a href="/publications/" class="btn-outline" style="margin-top: 32px; display: inline-flex;" data-ef="publications_index">Read the publications →</a>
     </div>
   </section>
 
@@ -1140,7 +1240,7 @@
   <footer>
     <a href="#" class="footer-wordmark">EarthFirst <span>Evo</span></a>
     <div class="footer-right">
-      <a href="mailto:contact@earthfirstevo.com">contact@earthfirstevo.com</a><br />
+      <a href="mailto:contact@earthfirstevo.com">contact@earthfirstevo.com</a> · <a href="/publications/">Publications</a><br />
       <span>© 2026 EarthFirst. All rights reserved.</span>
       <span class="privacy-line">This site records aggregate page events only. No cookies, no individual tracking, no cross-site identification.</span>
     </div>
