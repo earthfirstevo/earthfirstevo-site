@@ -94,6 +94,8 @@ nav {
 
 .nav-link:hover { color: var(--accent); }
 
+.cta-short { display: none; }
+
 /* ── BUTTONS ── */
 .btn-primary {
   display: inline-block;
@@ -225,9 +227,12 @@ footer {
 }
 
 @media (max-width: 768px) {
-  nav { padding: 0 20px; }
-  .nav-right { gap: 14px; }
-  .nav-link { display: none; }
+  nav { padding: 0 20px; gap: 14px; }
+  .nav-wordmark { white-space: nowrap; }
+  .nav-right { gap: 14px; min-width: 0; }
+  .nav-link { font-size: 13px; white-space: nowrap; }
+  .cta-long { display: none; }
+  .cta-short { display: inline; }
   section { padding: 72px 20px; }
 
   footer { flex-direction: column; align-items: flex-start; padding: 28px 20px; }
@@ -235,6 +240,9 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .nav-wordmark { font-size: 16px; }
-  nav .btn-primary { padding: 8px 14px; font-size: 13px; }
+  nav { padding: 0 14px; gap: 10px; }
+  .nav-wordmark { font-size: 15px; }
+  .nav-right { gap: 10px; }
+  .nav-link { font-size: 12px; }
+  nav .btn-primary { padding: 8px 12px; font-size: 12px; }
 }
