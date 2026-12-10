@@ -27,6 +27,13 @@
   </url>
 
   <url>
+    <loc>https://www.earthfirstevo.com/illustrative-deliverable/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.earthfirstevo.com/publications/readings/how-long-does-your-quote-actually-take.html</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
@@ -37,6 +44,12 @@
     <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/readings/data-centers-local-water-ground.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
   </url>
 
 </urlset>
