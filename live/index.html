@@ -141,6 +141,14 @@
 
     .standing { max-width: 760px; margin: 26px auto 0; font-size: 11px; line-height: 1.8; color: rgba(247, 244, 239, 0.3); }
 
+    /* THE CHANNEL'S OWN DESCRIPTION (2026-12-10). Permanent, and independent of the programme: it
+       states what EarthFirst Live is even when nothing is on air or the programme cannot be
+       retrieved. It sits below the programme, so the stage keeps the frame and this is read after
+       it. The description is ordinary page content, written for a visitor, not for a crawler. */
+    .about { max-width: 760px; margin: 34px auto 0; border-top: 1px solid var(--line); padding-top: 20px; }
+    .about h2 { font-family: 'Lora', Georgia, serif; font-weight: 400; font-size: clamp(17px, 2vw, 22px); margin: 8px 0 0; }
+    .about p:not(.eyebrow) { font-size: 12.5px; line-height: 1.85; color: rgba(247, 244, 239, 0.62); margin: 13px 0 0; }
+
     footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 11px; color: var(--muted); }
     footer .row { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; justify-content: space-between; }
     footer a { text-decoration: none; }
@@ -195,6 +203,19 @@
         <ol id="credits"></ol>
         <p class="note">Music is used under the Creative Commons licences stated above, with attribution as the licences require. The visuals are generated illustrations and procedural scenes, not observations of any place.</p>
       </details>
+
+      <section class="about" aria-labelledby="about-title">
+        <p class="eyebrow">The channel</p>
+        <h2 id="about-title">About EarthFirst Live</h2>
+
+        <p>EarthFirst Live is EarthFirst's public channel: a composed audiovisual programme, released whole and played in the browser. It is not a live feed, and nothing on it is improvised. Each programme is prepared, examined and released before it appears here, and what plays is the programme as it was examined.</p>
+
+        <p>A programme is a sequence of planetary and landscape environments, each held for several minutes and crossfaded into the next rather than cut, with one continuously rendered planet turning throughout, so the session reads as one world changing. It is delivered on demand: the programme plays from its beginning when you begin it, rather than running to a clock that visitors join part-way. The visuals are generated illustrations and procedural scenes, not observations of any place.</p>
+
+        <p>The music is cleared before it is scheduled. Each track is used under the licence its source states, and credited in the programme credits with its title, composer, licence and source. The credit list travels with the programme it belongs to. Music is used under the Creative Commons licences stated there, with attribution as those licences require.</p>
+
+        <p>EarthFirst Live exists whether or not a programme is on air. When no programme is on air, or when the programme cannot be retrieved at that moment, the player says so and nothing is shown in its place. The channel continues, and the next released programme plays here when it is released.</p>
+      </section>
 
       <p class="standing">EarthFirst Live is a prepared creative programme. It carries no observation records, no locations, no client information and no institutional intelligence.</p>
     </div>
