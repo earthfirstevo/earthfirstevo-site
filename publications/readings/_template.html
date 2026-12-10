@@ -23,7 +23,7 @@
       4. Replace the Sources list. Remove the section if there are none.
       5. Replace the Limits statement. Never leave the placeholder.
       6. Add the publication to ../index.html and to ../../sitemap.xml.
-      7. Delete this comment block.
+      7. Delete this comment block, keeping the Web Analytics block in the head.
     ─────────────────────────────────────────────────────────────
   -->
 
@@ -53,6 +53,12 @@
   <meta name="twitter:image" content="https://www.earthfirstevo.com/og-image.png" />
 
   <meta name="theme-color" content="#3A6B47" />
+
+  <!-- Vercel Web Analytics. Page views only: no custom events, no personal data. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 
   <script type="application/ld+json">
   {
