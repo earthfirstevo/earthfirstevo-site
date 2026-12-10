@@ -1,0 +1,25 @@
+{
+  "redirects": [
+    {
+      "source": "/illustrative-deliverable.html",
+      "destination": "/illustrative-deliverable/",
+      "permanent": true
+    },
+    {
+      "source": "/illustrative-deliverable",
+      "destination": "/illustrative-deliverable/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/illustrative-deliverable/",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}
