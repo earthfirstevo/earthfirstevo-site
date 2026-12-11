@@ -141,11 +141,37 @@
         <div class="divider"></div>
         <h2 class="section-heading">All publications.</h2>
 
-        <!-- THE LIST IS READ FROM THE PUBLISHING FEED, NOT WRITTEN BY HAND.
-             A publication appears here once its status is 'published', and disappears if it is
-             withdrawn. Adding a publication no longer means editing this file. -->
-        <div class="pub-list" id="pub-list" hidden></div>
-        <p class="pub-item-standfirst" id="pub-empty">No publications have been authorized yet.</p>
+        <!-- THE LIST IS WRITTEN FROM THE PUBLISHING RECORD WHEN A PUBLICATION IS RENDERED,
+             so every published reading is present here without a separate editing step. The
+             feed script below can only add an entry that is not already listed; it never
+             removes one and never replaces the list with an empty state. -->
+        <div class="pub-list" id="pub-list">
+          <a class="pub-item" href="/publications/readings/antarctic-ice-shelf-warming-thresholds.html">
+            <span class="type-badge">Reading</span>
+            <h3 class="pub-item-title">Antarctic Ice Shelves and the Warming Thresholds Beneath Them</h3>
+            <p class="pub-item-standfirst">Two of Antarctica's largest ice shelves have reported tipping thresholds near 4C and 5.5C of global warming. What that means, what it does not, and why the difference between a projected threshold and an observed crossing matters.</p>
+            <p class="pub-item-meta">EarthFirst · 11 December 2026</p>
+          </a>
+          <a class="pub-item" href="/publications/readings/data-centers-local-water-ground.html">
+            <span class="type-badge">Reading</span>
+            <h3 class="pub-item-title">Data Centers and Local Water: What a Large Facility Changes on the Ground</h3>
+            <p class="pub-item-standfirst">The public argument about data centers and water is almost entirely about volume. The question that decides what can be known later is a different one, and it has to be asked before anything is built.</p>
+            <p class="pub-item-meta">EarthFirst · 10 December 2026</p>
+          </a>
+          <a class="pub-item" href="/publications/readings/mechanics-of-managed-aquifer-recharge.html">
+            <span class="type-badge">Reading</span>
+            <h3 class="pub-item-title">The Mechanics of Managed Aquifer Recharge in Variable Hydrogeological Settings</h3>
+            <p class="pub-item-standfirst">The same layer of ground that slows water escaping an aquifer also slows water getting into one.</p>
+            <p class="pub-item-meta">EarthFirst · 9 December 2026</p>
+          </a>
+          <a class="pub-item" href="/publications/readings/how-long-does-your-quote-actually-take.html">
+            <span class="type-badge">Reading</span>
+            <h3 class="pub-item-title">How long does your quote actually take?</h3>
+            <p class="pub-item-standfirst">The two studies cited here measure first response to an enquiry, not completed quotation turnaround. A four-timestamp diagnostic you can run on your own quotes, and what it cannot tell you.</p>
+            <p class="pub-item-meta">EarthFirst · 3 December 2026</p>
+          </a>
+        </div>
+        <p class="pub-item-standfirst" id="pub-empty" hidden>No publications have been authorized yet.</p>
       </div>
     </section>
 
@@ -171,32 +197,49 @@
   </footer>
 
   <script>
+    // Non-destructive feed top-up. The list above is already written from the publishing record;
+    // this only appends a published item that is not yet in the markup, so a newly authorized
+    // reading can appear before the next deploy. It never removes an entry and never shows the
+    // empty state while entries exist.
     (function () {
       var FEED = 'https://earth-first-evo-ba608307.base44.app/functions/publicPublications';
       var list = document.getElementById('pub-list');
       var empty = document.getElementById('pub-empty');
+      if (!list) { return; }
       function esc(value) {
         return String(value == null ? '' : value).replace(/[&<>"]/g, function (c) {
           return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
         });
       }
+      function hrefOf(path) {
+        try { return new URL(path, location.origin).pathname; } catch (e) { return path; }
+      }
       fetch(FEED, { headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) { throw new Error('feed'); } return r.json(); })
         .then(function (data) {
           var items = (data && data.publications) || [];
-          if (!items.length) { empty.hidden = false; return; }
-          list.innerHTML = items.map(function (p) {
-            return '<a class="pub-item" href="' + esc(p.path) + '">'
-              + '<span class="type-badge">' + esc(p.kind_label) + '</span>'
-              + '<h3 class="pub-item-title">' + esc(p.title) + '</h3>'
-              + '<p class="pub-item-standfirst">' + esc(p.standfirst) + '</p>'
-              + '<p class="pub-item-meta">EarthFirst · ' + esc(p.date_label) + '</p>'
-              + '</a>';
-          }).join('');
+          if (!items.length) { return; }
+          var known = {};
+          Array.prototype.forEach.call(list.querySelectorAll('a.pub-item'), function (a) {
+            known[hrefOf(a.getAttribute('href'))] = true;
+          });
+          var added = items.filter(function (p) { return !known[hrefOf(p.path)]; });
+          if (added.length) {
+            list.insertAdjacentHTML('afterbegin', added.map(function (p) {
+              return '<a class="pub-item" href="' + esc(hrefOf(p.path)) + '">'
+                + '<span class="type-badge">' + esc(p.kind_label) + '</span>'
+                + '<h3 class="pub-item-title">' + esc(p.title) + '</h3>'
+                + '<p class="pub-item-standfirst">' + esc(p.standfirst) + '</p>'
+                + '<p class="pub-item-meta">EarthFirst · ' + esc(p.date_label) + '</p>'
+                + '</a>';
+            }).join(''));
+          }
           list.hidden = false;
-          empty.hidden = true;
+          if (empty) { empty.hidden = true; }
         })
-        .catch(function () { empty.hidden = false; });
+        .catch(function () {
+          // The written list stands. Nothing is hidden and nothing is claimed.
+        });
     })();
   </script>
 
