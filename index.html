@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://www.earthfirstevo.com/" />
 
   <!-- Favicon (inline SVG data URI — no file dependency) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233A6B47'/><circle cx='16' cy='16' r='8' fill='%23F7F4EF'/><circle cx='16' cy='16' r='5' fill='%233A6B47'/></svg>" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233A6B47'/><circle cx='16' cy='16' r='8' fill='%23F7F4EF'/><circle cx='16' cy='16' r='5' fill='%233A6B47'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080e16'/><circle cx='16' cy='16' r='8' fill='none' stroke='%238fe3ff' stroke-width='1.5'/><circle cx='16' cy='16' r='3' fill='%238fe3ff'/></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080e16'/><circle cx='16' cy='16' r='8' fill='none' stroke='%238fe3ff' stroke-width='1.5'/><circle cx='16' cy='16' r='3' fill='%238fe3ff'/></svg>" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -33,7 +33,7 @@
   <meta name="twitter:description" content="Environmental and operational intelligence. What the evidence establishes, and what remains necessary to decide." />
   <meta name="twitter:image" content="https://www.earthfirstevo.com/og-image.png" />
 
-  <meta name="theme-color" content="#3A6B47" />
+  <meta name="theme-color" content="#060a10" />
 
   <!-- Vercel Web Analytics. Page views only: no custom events, no personal data. -->
   <script>
@@ -66,31 +66,39 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #F7F4EF;
-      --bg-alt:    #EFECE6;
-      --bg-dark:   #1C2B1E;
-      --text:      #1C2B1E;
-      --text-mid:  #4A5C4D;
-      --text-muted:#7A8C7D;
-      --accent:    #3A6B47;
-      --accent-lt: #EAF2EC;
-      --border:    #DDD8CF;
-      --white:     #FFFFFF;
-      --serif:     'Lora', Georgia, serif;
-      --sans:      'Inter', system-ui, sans-serif;
-      --max:       860px;
-      --max-wide:  1100px;
+      --ink:        #060a10;
+      --ink-2:      #08111a;
+      --ink-3:      #0a1622;
+
+      --text:       #e9f0f7;
+      --text-mid:   rgba(233, 240, 247, 0.74);
+      --text-muted: rgba(233, 240, 247, 0.46);
+
+      --accent:     #6fd3e8;
+      --glow:       #8fe3ff;
+      --line:       rgba(150, 196, 230, 0.16);
+      --line-soft:  rgba(150, 196, 230, 0.09);
+      --line-lit:   rgba(170, 224, 255, 0.42);
+
+      --surface:    rgba(126, 178, 214, 0.05);
+      --surface-hi: rgba(126, 178, 214, 0.11);
+
+      --serif: 'Lora', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+      --max:   860px;
+      --max-wide: 1140px;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
+      background: var(--ink);
       color: var(--text);
       font-family: var(--sans);
       font-size: 16px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a:focus-visible,
@@ -98,8 +106,9 @@
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: 2px solid var(--glow);
+      outline-offset: 3px;
+      border-radius: 3px;
     }
 
     .skip-link {
@@ -107,27 +116,79 @@
       left: -9999px;
       top: 0;
       background: var(--accent);
-      color: var(--white);
+      color: var(--ink);
       padding: 10px 18px;
       border-radius: 0 0 6px 0;
       font-size: 14px;
-      z-index: 200;
+      z-index: 300;
     }
     .skip-link:focus { left: 0; }
+
+    /* ── THE SPATIAL ENVIRONMENT ──
+       Atmosphere only: gradients, a starfield grain and two faint orbital arcs.
+       No images, no canvas, no animation loop. */
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sky::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(130% 70% at 50% 108%, rgba(96, 158, 196, 0.22) 0%, rgba(96, 158, 196, 0) 62%),
+        radial-gradient(80% 50% at 50% 2%, rgba(76, 138, 186, 0.16) 0%, rgba(76, 138, 186, 0) 72%),
+        linear-gradient(180deg, #060a10 0%, #08111a 42%, #0a1622 100%);
+    }
+
+    .sky::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+      opacity: 0.45;
+    }
+
+    .orbit {
+      position: absolute;
+      left: 50%;
+      border: 1px solid rgba(150, 200, 235, 0.10);
+      border-radius: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+    }
+    .orbit-a { bottom: -34%; width: 190%; height: 78%; }
+    .orbit-b { bottom: -30%; width: 132%; height: 62%; border-color: rgba(150, 200, 235, 0.07); }
+
+    .horizon {
+      position: absolute;
+      left: 50%;
+      bottom: -12%;
+      width: 78%;
+      height: 42%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(120, 200, 235, 0.13) 0%, rgba(120, 200, 235, 0) 70%);
+      filter: blur(6px);
+    }
+
+    main, nav, footer { position: relative; z-index: 1; }
 
     /* ── NAV ── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(247, 244, 239, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
       height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 32px;
+      background: rgba(6, 10, 16, 0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-soft);
     }
 
     .nav-wordmark {
@@ -137,572 +198,690 @@
       color: var(--text);
       text-decoration: none;
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
+    .nav-wordmark span { color: var(--accent); font-style: italic; }
 
-    .nav-wordmark span { color: var(--accent); }
-
-    .nav-right { display: flex; align-items: center; gap: 22px; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
 
     .nav-link {
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 400;
       color: var(--text-mid);
       text-decoration: none;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
     }
-
-    .nav-link:hover { color: var(--accent); }
+    .nav-link:hover { color: var(--glow); }
 
     .btn-primary {
       display: inline-block;
-      background: var(--accent);
-      color: var(--white);
+      background: rgba(143, 227, 255, 0.12);
+      color: #d9f4ff;
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
-      padding: 10px 22px;
+      padding: 10px 20px;
       border-radius: 6px;
+      border: 1px solid var(--line-lit);
       text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: background 0.2s ease, opacity 0.2s ease;
-      border: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: rgba(143, 227, 255, 0.22); border-color: var(--glow); }
+
+    .btn-quiet {
+      display: inline-block;
+      background: transparent;
+      color: var(--text-mid);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: border-color 0.2s ease, color 0.2s ease;
       cursor: pointer;
     }
-
-    .btn-primary:hover { background: #2d5438; }
+    .btn-quiet:hover { border-color: var(--line-lit); color: var(--text); }
 
     .cta-short { display: none; }
 
-    .btn-outline {
-      display: inline-block;
-      background: transparent;
-      color: var(--accent);
-      font-family: var(--sans);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 22px;
-      border-radius: 6px;
-      text-decoration: none;
-      border: 1px solid var(--accent);
-      letter-spacing: 0.01em;
-      transition: background 0.2s ease;
-      cursor: pointer;
-    }
-
-    .btn-outline:hover { background: var(--accent-lt); }
-
-    /* ── SECTIONS ── */
-    section { padding: 96px 32px; }
-
+    /* ── LAYOUT ── */
     .container { max-width: var(--max); margin: 0 auto; }
     .container-wide { max-width: var(--max-wide); margin: 0 auto; }
 
-    /* ── HERO ── */
-    #hero {
-      padding-top: 160px;
-      padding-bottom: 112px;
-      background: var(--bg);
-    }
+    section { padding: 84px 32px; }
 
-    .hero-eyebrow {
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 24px;
-    }
+    .band { border-top: 1px solid var(--line-soft); }
 
-    .hero-headline {
-      font-family: var(--serif);
-      font-size: clamp(36px, 5vw, 54px);
-      font-weight: 400;
-      line-height: 1.15;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      max-width: 760px;
-      margin-bottom: 28px;
-    }
-
-    .hero-sub {
-      font-size: 18px;
-      line-height: 1.75;
-      color: var(--text-mid);
-      max-width: 620px;
-      margin-bottom: 44px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hero-note {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-style: italic;
-      font-family: var(--serif);
-    }
-
-    /* ── DIVIDER ── */
-    .divider {
-      width: 48px;
-      height: 2px;
-      background: var(--accent);
-      margin-bottom: 40px;
-    }
-
-    /* ── STATEMENT BAND ── */
-    #why {
-      background: var(--bg-alt);
-      padding: 80px 32px;
-    }
-
-    .problem-text {
-      font-family: var(--serif);
-      font-size: clamp(20px, 2.5vw, 26px);
-      font-weight: 400;
-      line-height: 1.65;
-      color: var(--text);
-      max-width: 760px;
-      margin: 0 auto;
-      text-align: center;
-      font-style: italic;
-    }
-
-    /* ── SECTION HEADINGS ── */
     .section-label {
       font-family: var(--sans);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .section-heading {
       font-family: var(--serif);
-      font-size: clamp(28px, 3.5vw, 38px);
+      font-size: clamp(26px, 3.2vw, 36px);
       font-weight: 400;
-      line-height: 1.2;
-      color: var(--text);
+      line-height: 1.22;
       letter-spacing: -0.01em;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
     .section-body {
-      font-size: 17px;
+      font-size: 16.5px;
       line-height: 1.8;
       color: var(--text-mid);
+      max-width: 660px;
+    }
+
+    .rule {
+      width: 44px;
+      height: 1px;
+      background: var(--line-lit);
+      margin-bottom: 32px;
+    }
+
+    /* ── ENTRANCE ── */
+    #entrance {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 128px 32px 72px;
+      text-align: center;
+    }
+
+    .entrance-inner { width: 100%; max-width: 900px; }
+
+    /* The central holographic panel. A tall, lightly faceted plate of light. */
+    .holo {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 46px 40px 40px;
+      background:
+        linear-gradient(180deg, rgba(126, 190, 226, 0.13) 0%, rgba(12, 22, 33, 0.62) 58%, rgba(10, 18, 26, 0.5) 100%);
+      border: 1px solid var(--line-lit);
+      border-radius: 4px;
+      backdrop-filter: blur(16px);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+        0 0 40px -10px rgba(120, 200, 235, 0.28),
+        0 40px 120px -40px rgba(60, 150, 200, 0.5);
+    }
+
+    .holo::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(170, 224, 255, 0.09);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .holo::after {
+      content: '';
+      position: absolute;
+      top: -1px; left: 12%; right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(180, 232, 255, 0.75), transparent);
+    }
+
+    .holo-mark {
+      display: block;
+      margin: 0 auto 18px;
+      width: 46px;
+      height: 46px;
+      color: var(--glow);
+      opacity: 0.9;
+    }
+
+    .holo-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .holo-title span { color: var(--accent); font-style: italic; }
+
+    .holo-lede {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-mid);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .holo-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+      margin: 26px 0 22px;
+    }
+
+    .holo-claim {
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .phrase-slot {
+      min-height: 3.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .phrase {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 400px;
+      transition: opacity 0.6s ease;
+    }
+
+    /* ── TILES ── */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 780px;
+      margin: 30px auto 0;
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 20px 12px 18px;
+      background: rgba(126, 178, 214, 0.045);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text);
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tile:hover {
+      background: rgba(126, 190, 226, 0.1);
+      border-color: var(--line-lit);
+      transform: translateY(-2px);
+    }
+
+    .tile svg { width: 20px; height: 20px; color: var(--glow); opacity: 0.85; }
+
+    .tile-label {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .tile-sub {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── THE ASK ── */
+    .ask { max-width: 780px; margin: 22px auto 0; }
+
+    .askbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      background: rgba(126, 190, 226, 0.08);
+      border: 1px solid var(--line-lit);
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14.5px;
+      letter-spacing: 0.01em;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease;
+    }
+    .askbar:hover { background: rgba(126, 190, 226, 0.16); }
+    .askbar svg { width: 17px; height: 17px; color: var(--glow); flex-shrink: 0; }
+    .askbar .ask-hint { margin-left: auto; font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      min-height: 40px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text-mid);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chip:hover { border-color: var(--line-lit); color: var(--text); }
+
+    .chip[aria-selected="true"] {
+      background: rgba(143, 227, 255, 0.14);
+      border-color: var(--line-lit);
+      color: #dff4ff;
+      box-shadow: 0 0 24px -8px rgba(143, 227, 255, 0.6);
+    }
+
+    .chip .dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.6;
+    }
+
+    /* ── PANELS ── */
+    #understand { padding-top: 64px; }
+
+    .panels { margin-top: 34px; }
+
+    .panel {
+      position: relative;
+      padding: 34px 32px 30px;
+      background: rgba(126, 178, 214, 0.04);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--line-lit);
+      border-radius: 3px;
+      backdrop-filter: blur(8px);
+    }
+
+    .panel + .panel { margin-top: 14px; }
+
+    .panel-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .panel h3 {
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
       max-width: 640px;
     }
 
-    /* ── SERVICES ── */
-    #services { background: var(--bg); }
+    .panel > p {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      max-width: 680px;
+    }
 
+    .panel-meta {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      border-top: 1px solid var(--line-soft);
+      padding-top: 20px;
+    }
+
+    .panel-meta dt {
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .panel-meta dd {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-mid);
+    }
+
+    /* ── SERVICES ── */
     .svc-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 48px;
+      gap: 14px;
+      margin-top: 40px;
     }
 
     .svc-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 32px 26px;
+      padding: 28px 24px;
+      background: rgba(126, 178, 214, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 4px;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .svc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .svc-card:hover { border-color: var(--line-lit); background: rgba(126, 190, 226, 0.07); }
 
     .svc-title {
       font-family: var(--serif);
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 500;
-      color: var(--text);
-      margin-bottom: 10px;
       line-height: 1.3;
+      margin-bottom: 8px;
     }
 
     .svc-lede {
-      font-size: 15px;
+      font-size: 13.5px;
       line-height: 1.6;
       color: var(--accent);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .svc-desc {
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.75;
       color: var(--text-mid);
       flex: 1;
     }
 
     .svc-meta {
-      font-size: 12px;
-      letter-spacing: 0.04em;
+      font-size: 10px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
     }
 
     /* ── BOUNDARY ── */
-    #boundary { background: var(--bg-alt); }
-
     .split-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 44px;
+      gap: 14px;
+      margin-top: 36px;
     }
 
     .split-col {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 32px 28px;
+      padding: 28px 26px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--line);
+      border-radius: 4px;
     }
 
-    .split-col.paid {
-      border-color: var(--accent);
-      box-shadow: 0 4px 24px rgba(58, 107, 71, 0.1);
+    .split-col.lit {
+      border-color: var(--line-lit);
+      background: rgba(126, 190, 226, 0.07);
     }
 
     .split-head {
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 500;
-      color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .split-col.paid .split-head { color: var(--accent); }
-
     .split-tag {
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .split-body {
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.8;
       color: var(--text-mid);
     }
 
     .callout {
-      margin-top: 36px;
-      padding: 28px 32px;
-      background: var(--accent-lt);
-      border-left: 3px solid var(--accent);
-      border-radius: 4px;
-      font-size: 16px;
-      line-height: 1.75;
+      margin-top: 28px;
+      padding: 24px 28px;
+      background: rgba(126, 190, 226, 0.07);
+      border-left: 2px solid var(--line-lit);
+      border-radius: 3px;
+      font-size: 15px;
+      line-height: 1.78;
       color: var(--text-mid);
     }
+    .callout strong { color: var(--text); font-weight: 500; }
 
-    .callout strong { color: var(--accent); font-weight: 500; }
-
-    /* ── HOW IT WORKS ── */
-    #how { background: var(--bg); }
-
-    /* ── ILLUSTRATIVE DELIVERABLE ── */
-    #deliverable { background: var(--bg); }
-
+    /* ── HOW ── */
     .flow-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 48px;
+      gap: 12px;
+      margin-top: 40px;
     }
 
     .flow-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
+      padding: 24px 20px;
+      border-top: 1px solid var(--line-lit);
+      background: rgba(126, 178, 214, 0.03);
+      border-radius: 0 0 3px 3px;
     }
 
     .flow-num {
-      font-family: var(--sans);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       color: var(--accent);
       margin-bottom: 10px;
     }
 
     .flow-label {
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 500;
-      color: var(--text);
       line-height: 1.35;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .flow-text {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text-mid);
-    }
+    .flow-text { font-size: 13.5px; line-height: 1.7; color: var(--text-mid); }
 
     /* ── ENGAGEMENTS ── */
-    #engagements { background: var(--bg-alt); }
-
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 48px;
+      gap: 12px;
+      margin-top: 40px;
     }
 
     .tier-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 32px 26px;
+      padding: 26px 22px;
+      background: rgba(126, 178, 214, 0.035);
+      border: 1px solid var(--line);
+      border-radius: 4px;
       display: flex;
       flex-direction: column;
     }
 
     .tier-name {
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 500;
-      color: var(--text);
-      margin-bottom: 12px;
-      line-height: 1.3;
+      line-height: 1.32;
+      margin-bottom: 10px;
     }
 
     .tier-desc {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.75;
       color: var(--text-mid);
       flex: 1;
     }
 
     .tier-meta {
-      font-size: 12px;
-      letter-spacing: 0.04em;
+      font-size: 10px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      margin-top: 18px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line-soft);
     }
 
     .price-note {
+      font-family: var(--serif);
       font-size: 15px;
+      font-style: italic;
       line-height: 1.75;
-      color: var(--text-mid);
-      max-width: 640px;
-      margin-top: 28px;
-      font-style: italic;
-      font-family: var(--serif);
+      color: var(--text-muted);
+      margin-top: 26px;
+      max-width: 620px;
     }
 
-    /* ── LIVE ── */
-    #live {
-      background: var(--accent-lt);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 72px 32px;
-    }
-
-    .live-inner { max-width: 720px; margin: 0 auto; text-align: center; }
-
-    .live-inner .section-heading { margin-bottom: 18px; }
-
-    .live-inner .section-body { margin: 0 auto; }
-
-    .live-tagline {
-      margin-top: 24px;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 17px;
-      line-height: 1.7;
+    .inline-link {
       color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(111, 211, 232, 0.35);
+      padding-bottom: 1px;
     }
-
-    .live-cta { margin-top: 28px; }
+    .inline-link:hover { color: var(--glow); border-bottom-color: var(--glow); }
 
     /* ── WHO ── */
-    #who { background: var(--bg); }
-
-    .who-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 48px;
-    }
-
-    .who-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px 20px;
-      text-align: center;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .who-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-    .who-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+    .who-row { margin-top: 30px; }
 
     .who-label {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text);
-      letter-spacing: 0.01em;
-    }
-
-    /* ── WHO GROUPS ── */
-    .who-group-label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
+      font-size: 10px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 40px;
+      margin-bottom: 12px;
     }
 
-    .who-group-label + .who-grid { margin-top: 16px; }
+    .who-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .who-chip {
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--text-mid);
+      background: rgba(255, 255, 255, 0.02);
+    }
 
     /* ── PUBLICATIONS TEASER ── */
-    #publications { background: var(--bg); }
-
-    .pub-teaser-grid {
+    .pub-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 40px;
+      gap: 20px;
+      margin-top: 34px;
     }
 
     .pub-teaser {
-      border-left: 2px solid var(--accent);
-      padding: 4px 0 4px 20px;
+      border-left: 1px solid var(--line-lit);
+      padding: 4px 0 4px 18px;
     }
 
-    .pub-teaser-name {
+    .pub-name {
       font-family: var(--serif);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 500;
-      color: var(--text);
       margin-bottom: 6px;
     }
 
-    .pub-teaser-desc {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--text-mid);
-    }
+    .pub-desc { font-size: 13.5px; line-height: 1.7; color: var(--text-mid); }
 
-    /* ── ACCEPTING ── */
-    #accepting {
-      background: var(--bg-dark);
-      color: var(--white);
+    /* ── LIVE BAND ── */
+    #live {
+      background:
+        radial-gradient(90% 120% at 50% 120%, rgba(96, 158, 196, 0.16) 0%, rgba(96, 158, 196, 0) 70%),
+        rgba(8, 17, 26, 0.6);
       text-align: center;
     }
 
-    #accepting .section-label { color: rgba(255,255,255,0.45); }
-
-    #accepting .section-heading {
-      color: var(--white);
-      max-width: 560px;
-      margin: 0 auto 24px;
+    .live-inner { max-width: 680px; margin: 0 auto; }
+    .live-inner .section-body { margin: 0 auto; }
+    .live-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--accent);
+      margin-top: 20px;
     }
-
-    #accepting .section-body {
-      color: rgba(255,255,255,0.65);
-      margin: 0 auto 40px;
-      max-width: 560px;
-    }
-
-    .btn-light {
-      display: inline-block;
-      background: var(--white);
-      color: var(--bg-dark);
-      font-family: var(--sans);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 12px 28px;
-      border-radius: 6px;
-      text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: opacity 0.2s ease;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-light:hover { opacity: 0.88; }
+    .live-cta { margin-top: 26px; }
 
     /* ── INTAKE ── */
-    #intake { background: var(--bg); }
+    #intake { background: rgba(8, 17, 26, 0.55); }
 
-    .intake-inner { max-width: 620px; margin: 0 auto; }
+    .intake-inner { max-width: 640px; margin: 0 auto; }
 
     .intake-sub {
       font-family: var(--serif);
-      font-size: 17px;
       font-style: italic;
-      color: var(--text-mid);
+      font-size: 16px;
       line-height: 1.7;
-      margin-top: -12px;
-      margin-bottom: 12px;
+      color: var(--text-mid);
+      margin-top: -6px;
+      margin-bottom: 8px;
     }
 
     .sent-banner {
       display: none;
-      background: var(--accent-lt);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      padding: 18px 22px;
-      margin: 28px 0 0;
-      font-size: 15px;
+      background: rgba(143, 227, 255, 0.1);
+      border: 1px solid var(--line-lit);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 24px 0 0;
+      font-size: 14.5px;
       color: var(--text-mid);
     }
-
-    .sent-banner strong { color: var(--accent); }
+    .sent-banner strong { color: var(--glow); }
 
     .q-block {
-      border-top: 1px solid var(--border);
-      padding-top: 28px;
-      margin-top: 28px;
+      border-top: 1px solid var(--line-soft);
+      padding-top: 26px;
+      margin-top: 26px;
     }
-
-    .q-block:first-of-type { border-top: none; padding-top: 0; margin-top: 32px; }
+    .q-block:first-of-type { border-top: none; padding-top: 0; }
 
     .q-num {
-      font-family: var(--sans);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 8px;
     }
 
-    .form-group { margin-bottom: 20px; }
+    .form-group { margin-bottom: 18px; }
 
     .form-group label {
       display: block;
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 8px;
@@ -712,40 +891,48 @@
     .form-group select,
     .form-group textarea {
       width: 100%;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 12px 15px;
       font-family: var(--sans);
       font-size: 15px;
       color: var(--text);
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
       appearance: none;
     }
 
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(233, 240, 247, 0.32); }
+
     .form-group input:focus,
     .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea:focus {
+      border-color: var(--line-lit);
+      background: rgba(255, 255, 255, 0.06);
+    }
 
     .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-group select option { background: #0a1622; color: var(--text); }
 
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     .hint {
-      font-size: 13px;
+      font-size: 12.5px;
+      line-height: 1.65;
       color: var(--text-muted);
       margin-top: 8px;
-      line-height: 1.6;
     }
 
     .radio-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-top: 4px;
     }
@@ -754,39 +941,37 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 18px;
-      font-size: 15px;
+      min-height: 42px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 9px 17px;
+      font-size: 14.5px;
       color: var(--text);
       cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
-
-    .radio-opt:hover { border-color: var(--accent); }
-
-    .radio-opt input { accent-color: var(--accent); width: auto; margin: 0; }
+    .radio-opt:hover { border-color: var(--line-lit); }
+    .radio-opt input { accent-color: #4fb6cf; width: auto; margin: 0; }
 
     .form-note {
-      font-size: 13px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 12.5px;
+      line-height: 1.7;
       color: var(--text-muted);
       margin-top: 16px;
-      font-style: italic;
-      font-family: var(--serif);
-      line-height: 1.7;
     }
 
     /* ── FOOTER ── */
     footer {
-      background: var(--bg-alt);
-      border-top: 1px solid var(--border);
-      padding: 36px 32px;
+      border-top: 1px solid var(--line-soft);
+      padding: 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .footer-wordmark {
@@ -796,64 +981,71 @@
       color: var(--text);
       text-decoration: none;
     }
-
-    .footer-wordmark span { color: var(--accent); }
+    .footer-wordmark span { color: var(--accent); font-style: italic; }
 
     .footer-right {
-      font-size: 13px;
+      font-size: 12.5px;
+      line-height: 1.85;
       color: var(--text-muted);
       text-align: right;
-      line-height: 1.8;
     }
-
     .footer-right a { color: var(--text-muted); text-decoration: none; }
-    .footer-right a:hover { color: var(--accent); }
+    .footer-right a:hover { color: var(--glow); }
 
     .privacy-line {
       display: block;
       margin-top: 6px;
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 11.5px;
       opacity: 0.85;
     }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .svc-grid { grid-template-columns: 1fr; }
-      .flow-grid { grid-template-columns: 1fr 1fr; }
       .tier-grid { grid-template-columns: 1fr 1fr; }
-      .pub-teaser-grid { grid-template-columns: 1fr; }
+      .pub-grid { grid-template-columns: 1fr; }
+      .flow-grid { grid-template-columns: 1fr 1fr; }
+      .panel-meta { grid-template-columns: 1fr; gap: 14px; }
+      .split-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
-      nav { padding: 0 20px; gap: 14px; }
-      .nav-wordmark { white-space: nowrap; }
-      .nav-right { gap: 14px; min-width: 0; }
-      .nav-link { font-size: 13px; white-space: nowrap; }
+      nav { padding: 0 18px; gap: 12px; }
+      .nav-right { gap: 14px; }
+      .nav-link { font-size: 12px; }
       .cta-long { display: none; }
       .cta-short { display: inline; }
-      section { padding: 72px 20px; }
-      #hero { padding: 140px 20px 80px; }
-      #why { padding: 64px 20px; }
-      #live { padding: 56px 20px; }
-
-      .split-grid { grid-template-columns: 1fr; }
+      section { padding: 64px 20px; }
+      #entrance { padding: 112px 20px 56px; min-height: auto; }
+      .holo { padding: 34px 22px 30px; }
+      .tiles { grid-template-columns: 1fr 1fr; }
       .tier-grid { grid-template-columns: 1fr; }
       .flow-grid { grid-template-columns: 1fr; }
-      .who-grid { grid-template-columns: repeat(2, 1fr); }
+      .panel { padding: 26px 20px 24px; }
       .field-row { grid-template-columns: 1fr; }
-
-      footer { flex-direction: column; align-items: flex-start; padding: 28px 20px; }
+      .askbar { font-size: 13.5px; padding: 13px 18px; }
+      .askbar .ask-hint { display: none; }
+      footer { flex-direction: column; align-items: flex-start; padding: 26px 20px; }
       .footer-right { text-align: left; }
     }
 
     @media (max-width: 480px) {
-      .hero-cta-group { flex-direction: column; align-items: flex-start; }
       nav { padding: 0 14px; gap: 10px; }
       .nav-wordmark { font-size: 15px; }
       .nav-right { gap: 10px; }
-      .nav-link { font-size: 12px; }
-      nav .btn-primary { padding: 8px 12px; font-size: 12px; }
+      .nav-link { font-size: 11.5px; }
+      nav .btn-primary { padding: 8px 12px; font-size: 11.5px; }
+      .chip { font-size: 12px; padding: 8px 13px; }
+    }
+
+    /* Motion is optional. Nothing here carries meaning that only movement conveys. */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
     }
   </style>
 </head>
@@ -861,79 +1053,238 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="sky" aria-hidden="true">
+    <div class="orbit orbit-a"></div>
+    <div class="orbit orbit-b"></div>
+    <div class="horizon"></div>
+  </div>
+
   <!-- NAV -->
   <nav>
     <a href="#" class="nav-wordmark">EarthFirst <span>Evo</span></a>
     <div class="nav-right">
-      <a href="/live/" class="nav-link" data-ef="nav_live">Live</a>
       <a href="/publications/" class="nav-link" data-ef="nav_publications">Publications</a>
+      <a href="/live/" class="nav-link" data-ef="nav_live">Live</a>
       <a href="#intake" class="btn-primary" data-ef="nav_intake"><span class="cta-long">What are you trying to understand?</span><span class="cta-short">Understand</span></a>
     </div>
   </nav>
 
   <main id="main">
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="container">
-      <p class="hero-eyebrow">Environmental and Operational Intelligence</p>
-      <h1 class="hero-headline">Understand the conditions. Make informed decisions.</h1>
-      <p class="hero-sub">EarthFirst helps individuals and organizations understand what is happening within their environment and operations, what the available evidence establishes, and what remains necessary to make an informed decision.</p>
-      <div class="hero-cta-group">
-        <a href="#intake" class="btn-primary" data-ef="hero_intake">What are you trying to understand?</a>
-        <a href="#how" class="btn-outline" data-ef="hero_how">See how it works</a>
+  <!-- ENTRANCE -->
+  <section id="entrance">
+    <div class="entrance-inner">
+
+      <div class="holo">
+        <svg class="holo-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="24" cy="24" r="15" />
+          <ellipse cx="24" cy="24" rx="15" ry="5.5" transform="rotate(-18 24 24)" />
+          <circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none" />
+        </svg>
+        <h1 class="holo-title">EarthFirst <span>Evo</span></h1>
+        <p class="holo-lede">Environmental and Operational Intelligence.</p>
+        <div class="holo-divider"></div>
+        <p class="holo-claim">Understand the conditions.<br />Make informed decisions.</p>
+        <div class="phrase-slot">
+          <p class="phrase" id="phrase">Discover what kinds of rock and mineral occur where you live.</p>
+        </div>
       </div>
-      <p class="hero-note">No account required. A written response follows.</p>
+
+      <div class="tiles">
+        <a href="#entrance" class="tile" data-ef="tile_main">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="tile-label">Main Page</span>
+          <span class="tile-sub">Main Menu</span>
+        </a>
+        <a href="#intake" class="tile" data-ef="tile_intake">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+          <span class="tile-label">I'm Interested</span>
+          <span class="tile-sub">Inquiry / Intake</span>
+        </a>
+        <a href="/publications/" class="tile" data-ef="tile_publications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>
+          <span class="tile-label">Publications</span>
+          <span class="tile-sub">News / Archive</span>
+        </a>
+        <a href="/live/" class="tile" data-ef="tile_live">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 16.5a6.4 6.4 0 000-9"/><path d="M4.6 4.6a10.4 10.4 0 000 14.8M19.4 19.4a10.4 10.4 0 000-14.8"/></svg>
+          <span class="tile-label">Live</span>
+          <span class="tile-sub">Hangout / Broadcast</span>
+        </a>
+      </div>
+
+      <div class="ask">
+        <a href="#intake" class="askbar" data-ef="ask_bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+          <span>What are you trying to understand?</span>
+          <span class="ask-hint">Begin here</span>
+        </a>
+
+        <div class="chips" role="tablist" aria-label="Subjects EarthFirst can help you understand">
+          <button class="chip" type="button" role="tab" id="chip-rocks" aria-controls="panel-rocks" aria-selected="true" data-topic="rocks"><span class="dot" aria-hidden="true"></span>Rocks &amp; minerals</button>
+          <button class="chip" type="button" role="tab" id="chip-trees" aria-controls="panel-trees" aria-selected="false" tabindex="-1" data-topic="trees"><span class="dot" aria-hidden="true"></span>Trees</button>
+          <button class="chip" type="button" role="tab" id="chip-soil" aria-controls="panel-soil" aria-selected="false" tabindex="-1" data-topic="soil"><span class="dot" aria-hidden="true"></span>Soil</button>
+          <button class="chip" type="button" role="tab" id="chip-atmosphere" aria-controls="panel-atmosphere" aria-selected="false" tabindex="-1" data-topic="atmosphere"><span class="dot" aria-hidden="true"></span>Atmosphere</button>
+          <button class="chip" type="button" role="tab" id="chip-sky" aria-controls="panel-sky" aria-selected="false" tabindex="-1" data-topic="sky"><span class="dot" aria-hidden="true"></span>Sky</button>
+          <button class="chip" type="button" role="tab" id="chip-space" aria-controls="panel-space" aria-selected="false" tabindex="-1" data-topic="space"><span class="dot" aria-hidden="true"></span>Space</button>
+          <button class="chip" type="button" role="tab" id="chip-water" aria-controls="panel-water" aria-selected="false" tabindex="-1" data-topic="water"><span class="dot" aria-hidden="true"></span>Water</button>
+          <button class="chip" type="button" role="tab" id="chip-operation" aria-controls="panel-operation" aria-selected="false" tabindex="-1" data-topic="operation"><span class="dot" aria-hidden="true"></span>Your operation</button>
+          <button class="chip" type="button" role="tab" id="chip-region" aria-controls="panel-region" aria-selected="false" tabindex="-1" data-topic="region"><span class="dot" aria-hidden="true"></span>Your region</button>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- STATEMENT -->
-  <section id="why">
-    <div class="container">
-      <p class="problem-text">Conditions change before anyone documents them. Drainage shifts. Moisture patterns move. Work stalls between people and systems. Decisions get made on impressions, and the evidence that would have changed them is never gathered.</p>
+  <!-- WHAT YOU CAN LEARN -->
+  <section id="understand" class="band">
+    <div class="container-wide">
+      <p class="section-label">What You Can Learn</p>
+      <div class="rule"></div>
+      <h2 class="section-heading">Start with something you have noticed.</h2>
+      <p class="section-body">You do not need to know our vocabulary. EarthFirst is the mediator between your question and the environment it concerns: we bring the evidence that already exists, and where it does not exist, gathering it is part of the work.</p>
+
+      <div class="panels" id="panels">
+
+        <article class="panel" id="panel-rocks" role="tabpanel" aria-labelledby="chip-rocks" tabindex="0">
+          <p class="panel-label">Rocks and minerals</p>
+          <h3>What kinds of rock and mineral occur around your home.</h3>
+          <p>What lies under and around a place, how the ground came to be the way it is, and what that suggests about the land above it. The answer may be regional rather than local, and it will say which it is.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>Geological and mineral intelligence held for the region, set against the location you give.</dd></div>
+            <div><dt>What it takes</dt><dd>Existing intelligence and regional research. Direct observation where coverage permits.</dd></div>
+            <div><dt>What it does not establish</dt><dd>A mining, engineering or construction survey. Where the evidence is regional, it is stated as regional.</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel" id="panel-trees" role="tabpanel" aria-labelledby="chip-trees" tabindex="0">
+          <p class="panel-label">Trees</p>
+          <h3>Learn more about the trees growing in your neighborhood.</h3>
+          <p>Which species are present or plausible for your conditions, what they indicate about light, water and ground, and what else could grow well alongside them.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>Species and trait records, suitability analysis for your conditions, and site observation where it exists.</dd></div>
+            <div><dt>What it takes</dt><dd>Existing records and analysis. A site visit when the question is about your specific ground.</dd></div>
+            <div><dt>What it does not establish</dt><dd>A complete inventory of your property unless that property has actually been observed.</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel" id="panel-soil" role="tabpanel" aria-labelledby="chip-soil" tabindex="0">
+          <p class="panel-label">Soil</p>
+          <h3>Understand your soil, and what could grow well on your land.</h3>
+          <p>How water moves through your ground, what the surface and terrain suggest, and which plants the conditions suit — and which they do not.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>Terrain and water-continuity analysis, observation records, and suitability assessment for your location.</dd></div>
+            <div><dt>What it takes</dt><dd>Analysis from existing evidence. Field observation, and where needed a sample, for questions that require measurement.</dd></div>
+            <div><dt>What it does not establish</dt><dd>Soil chemistry or contamination results. Those require samples, and we will say so rather than estimate.</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel" id="panel-atmosphere" role="tabpanel" aria-labelledby="chip-atmosphere" tabindex="0">
+          <p class="panel-label">Atmosphere</p>
+          <h3>Get more acquainted with the conditions that bring your region its rain, snow and storms.</h3>
+          <p>The air above a place: its vertical structure, its moisture, and how those conditions combine into the weather a region actually receives.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>Atmospheric column acquisition, weather context for the location, and the region's own recorded history.</dd></div>
+            <div><dt>What it takes</dt><dd>Externally sourced data acquired for your coordinates, plus interpretation. Explicitly labelled as external, not observed.</dd></div>
+            <div><dt>What it does not establish</dt><dd>A measurement taken over your roof. A regional picture is not a local instrument reading.</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel" id="panel-sky" role="tabpanel" aria-labelledby="chip-sky" tabindex="0">
+          <p class="panel-label">Sky</p>
+          <h3>See what the sky has been doing over the ground you stand on.</h3>
+          <p>What is moving toward a region, what has already passed, and how the systems that produce your weather have behaved over time.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>Storm-motion context, present conditions, and the observation record for the area.</dd></div>
+            <div><dt>What it takes</dt><dd>Externally sourced weather data for your region, examined against what EarthFirst holds.</dd></div>
+            <div><dt>What it does not establish</dt><dd>A forecast service or a safety warning. Decisions about safety belong with official sources.</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel" id="panel-space" role="tabpanel" aria-labelledby="chip-space" tabindex="0">
+          <p class="panel-label">Space</p>
+          <h3>Follow what the Sun and the near-Earth environment have been doing.</h3>
+          <p>Recorded solar and geomagnetic activity, when it occurred, and how it has related to conditions on the ground — including what it does not explain.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>Daily solar and geomagnetic series, satellite observations, and regional context where it exists.</dd></div>
+            <div><dt>What it takes</dt><dd>Data already held, plus interpretation against your question.</dd></div>
+            <div><dt>What it does not establish</dt><dd>A prediction of what you personally will experience, or a cause for every effect observed.</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel" id="panel-water" role="tabpanel" aria-labelledby="chip-water" tabindex="0">
+          <p class="panel-label">Water</p>
+          <h3>Understand the water near you, and how it connects.</h3>
+          <p>The water bodies around a place, the condition indicators held for them, and how water moves through the surrounding landscape.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>Water-body records, aquatic health indices, and continuity analysis across the surrounding ground.</dd></div>
+            <div><dt>What it takes</dt><dd>Existing records and analysis. Field observation, or a sample, where a specific measurement is required.</dd></div>
+            <div><dt>What it does not establish</dt><dd>A water-quality test result or a safety determination for swimming, drinking or fishing.</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel" id="panel-operation" role="tabpanel" aria-labelledby="chip-operation" tabindex="0">
+          <p class="panel-label">Your operation</p>
+          <h3>Understand how your own operation actually works.</h3>
+          <p>Where the work stalls, what gets repeated, what depends on one person, and how much of it could genuinely be handled remotely rather than in person.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>A structured operational examination of your workflows, handoffs and decision points.</dd></div>
+            <div><dt>What it takes</dt><dd>Conversation and access to how the work actually runs. No site visit required.</dd></div>
+            <div><dt>What it does not establish</dt><dd>Savings or improvements claimed before the examination. Understanding comes first; recommendations follow evidence.</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel" id="panel-region" role="tabpanel" aria-labelledby="chip-region" tabindex="0">
+          <p class="panel-label">Your region</p>
+          <h3>Understand what a region's conditions imply for living or operating there.</h3>
+          <p>Environmental viability, infrastructure resilience, known risks and the trade-offs between one region and another, on evidence that has already been gathered.</p>
+          <dl class="panel-meta">
+            <div><dt>How it is established</dt><dd>Researched regional records, comparative viability analysis, and the risk register held for each region.</dd></div>
+            <div><dt>What it takes</dt><dd>Existing regional research, extended where your question reaches beyond it.</dd></div>
+            <div><dt>What it does not establish</dt><dd>A guarantee that a place will suit you. Regional viability is not a prediction of success.</dd></div>
+          </dl>
+        </article>
+
+      </div>
     </div>
   </section>
 
-  <!-- THREE INTELLIGENCE SERVICES -->
-  <section id="services">
+  <!-- SERVICES -->
+  <section id="services" class="band">
     <div class="container-wide">
       <p class="section-label">Three Kinds of Understanding</p>
-      <div class="divider"></div>
+      <div class="rule"></div>
       <h2 class="section-heading">What EarthFirst helps you understand.</h2>
       <p class="section-body">Different questions require different evidence. We begin by establishing which of these your question actually is.</p>
 
       <div class="svc-grid">
-
         <div class="svc-card">
           <h3 class="svc-title">Operational Intelligence</h3>
           <p class="svc-lede">Understanding how your organization actually works.</p>
           <p class="svc-desc">We identify operational constraints, dependencies, workflow limitations, opportunities for improvement, and the evidence needed to determine whether an intervention is worthwhile. The work is oriented to how your operation is organized, and can be carried out without anyone visiting your site.</p>
           <p class="svc-meta">No physical deployment required</p>
         </div>
-
         <div class="svc-card">
           <h3 class="svc-title">Environmental Intelligence</h3>
           <p class="svc-lede">Understanding what is happening at a particular location, and how conditions are changing.</p>
           <p class="svc-desc">We establish what the available evidence shows for a specific place, and what it does not. The appropriate resolution depends on existing coverage, the evidence already available, and whether direct observation is required.</p>
           <p class="svc-meta">Resolution depends on coverage and evidence</p>
         </div>
-
         <div class="svc-card">
           <h3 class="svc-title">Advision</h3>
           <p class="svc-lede">Understanding what the evidence means for a decision you are facing.</p>
           <p class="svc-desc">EarthFirst interprets and clarifies before providing guidance, distinguishing what is established from what remains uncertain. The purpose is to support informed agency, not to make the decision for you.</p>
           <p class="svc-meta">Interpretation before guidance</p>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- PUBLIC UNDERSTANDING vs DECISION-RELEVANT INTELLIGENCE -->
-  <section id="boundary">
+  <!-- BOUNDARY -->
+  <section id="boundary" class="band">
     <div class="container-wide">
       <p class="section-label">Public Understanding and Paid Intelligence</p>
-      <div class="divider"></div>
+      <div class="rule"></div>
       <h2 class="section-heading">Some understanding is public. Some requires work.</h2>
 
       <div class="split-grid">
@@ -942,7 +1293,7 @@
           <p class="split-tag">Available without engagement</p>
           <p class="split-body">General environmental and operational understanding, reporting, education and interpretation that can responsibly be made available without undertaking client-specific intelligence work. It is useful, and it is not the same thing as an answer about your situation.</p>
         </div>
-        <div class="split-col paid">
+        <div class="split-col lit">
           <h3 class="split-head">Decision-Relevant Intelligence</h3>
           <p class="split-tag">Prepared around your circumstances</p>
           <p class="split-body">Specific interpretation, evidence investigation and intelligence prepared around your circumstances, requirements or decisions. It is prepared for one situation, by someone accountable for what it says.</p>
@@ -953,44 +1304,39 @@
         Paid intelligence is different in its <strong>purpose and resolution</strong>, not simply greater in quantity. What EarthFirst knows in general is public. What EarthFirst establishes about your operation, your property, or your decision is the work you are paying for.
       </div>
 
-      <p class="section-body" style="margin-top: 28px;">Not every question requires a service. Where EarthFirst already holds the answer, or holds no evidence at all, we will say so rather than propose work.</p>
+      <p class="section-body" style="margin-top: 26px;">Not every question requires a service. Where EarthFirst already holds the answer, or holds no evidence at all, we will say so rather than propose work.</p>
     </div>
   </section>
 
   <!-- HOW IT WORKS -->
-  <section id="how">
+  <section id="how" class="band">
     <div class="container-wide">
       <p class="section-label">What Happens After You Write</p>
-      <div class="divider"></div>
+      <div class="rule"></div>
       <h2 class="section-heading">A written response, not an appointment.</h2>
       <p class="section-body">The process does not end in a scheduled call. It ends in something you can read and keep.</p>
 
       <div class="flow-grid">
-
         <div class="flow-card">
           <p class="flow-num">01</p>
           <p class="flow-label">You describe the requirement</p>
           <p class="flow-text">Four questions. No account, no calendar, no sales call.</p>
         </div>
-
         <div class="flow-card">
           <p class="flow-num">02</p>
           <p class="flow-label">We review what we hold</p>
           <p class="flow-text">Existing coverage, available evidence, and whether direct observation is required.</p>
         </div>
-
         <div class="flow-card">
           <p class="flow-num">03</p>
           <p class="flow-label">You receive a written response</p>
           <p class="flow-text">What we understand of your requirement, what we can responsibly clarify, and what remains unknown.</p>
         </div>
-
         <div class="flow-card">
           <p class="flow-num">04</p>
           <p class="flow-label">A next step, only if warranted</p>
           <p class="flow-text">Where a service is appropriate, its scope and price are stated with the response.</p>
         </div>
-
       </div>
 
       <div class="callout">
@@ -999,107 +1345,133 @@
     </div>
   </section>
 
-  <!-- ILLUSTRATIVE DELIVERABLE -->
-  <section id="deliverable">
-    <div class="container">
-      <p class="section-label">What You Receive</p>
-      <div class="divider"></div>
-      <h2 class="section-heading">What does an EarthFirst deliverable look like?</h2>
-      <p class="section-body">Examine an illustrative example of how EarthFirst organizes evidence, communicates findings and establishes what remains unknown.</p>
-
-      <a href="/illustrative-deliverable/" class="btn-outline" style="margin-top: 32px; display: inline-flex;" data-ef="illustrative_deliverable">View illustrative deliverable →</a>
-
-      <p class="hint" style="margin-top: 20px;">An illustrative example, not a client record. It documents EarthFirst's own headquarters.</p>
-    </div>
-  </section>
-
   <!-- ENGAGEMENTS -->
-  <section id="engagements">
+  <section id="engagements" class="band">
     <div class="container-wide">
       <p class="section-label">Engagements</p>
-      <div class="divider"></div>
+      <div class="rule"></div>
       <h2 class="section-heading">Ways to begin.</h2>
       <p class="section-body">These are the forms an engagement can take. Which one is appropriate depends on your question, and is confirmed in the written response.</p>
 
       <div class="tier-grid">
-
         <div class="tier-card">
           <p class="tier-name">Snapshot Assessment</p>
           <p class="tier-desc">A first documented record of a specific location. We visit, establish a baseline, and give you something to build on. Every longer environmental engagement begins here.</p>
           <p class="tier-meta">Single visit</p>
         </div>
-
         <div class="tier-card">
           <p class="tier-name">Advision Brief</p>
           <p class="tier-desc">A bounded written brief on a specific decision already in front of you. It states what the evidence supports, what it does not, and what would need to be established before the decision can be made.</p>
           <p class="tier-meta">Written brief</p>
         </div>
-
         <div class="tier-card">
           <p class="tier-name">Operational Intelligence Assessment</p>
           <p class="tier-desc">A structured evaluation of how your organization actually works: what can be done remotely, what genuinely requires a person present, where the workflow stalls, and how large an intervention would be.</p>
           <p class="tier-meta">Written assessment</p>
         </div>
-
         <div class="tier-card">
           <p class="tier-name">Operational Intelligence Focus</p>
           <p class="tier-desc">Ongoing operational intelligence for organizations that want a continuing view rather than a single assessment. Understanding maintained as the operation changes.</p>
           <p class="tier-meta">Ongoing</p>
         </div>
-
         <div class="tier-card">
           <p class="tier-name">30-Day Environmental Intelligence</p>
           <p class="tier-desc">Documentation across a 30-day period, returning at intervals to observe how conditions change rather than capturing a single moment.</p>
           <p class="tier-meta">Thirty days</p>
         </div>
-
         <div class="tier-card">
           <p class="tier-name">90-Day Environmental Intelligence</p>
           <p class="tier-desc">Documentation across a 90-day period, capturing seasonal and recurring patterns that a shorter engagement cannot establish.</p>
           <p class="tier-meta">Ninety days</p>
         </div>
-
       </div>
 
       <p class="price-note">Pricing is provided with your written response, once the requirement is understood. We do not quote before we know what the question is.</p>
+
+      <p class="section-body" style="margin-top: 26px;">What does an EarthFirst deliverable look like? <a class="inline-link" href="/illustrative-deliverable/" data-ef="illustrative_deliverable">View an illustrative example →</a> <span style="color: var(--text-muted); font-size: 13px;">Documented at our own headquarters, not a client record.</span></p>
     </div>
   </section>
 
   <!-- WHO -->
-  <section id="who">
+  <section id="who" class="band">
     <div class="container-wide">
       <p class="section-label">Who We Work With</p>
-      <div class="divider"></div>
-      <h2 class="section-heading">Organizations and properties of all kinds.</h2>
+      <div class="rule"></div>
+      <h2 class="section-heading">Individuals, organizations and properties of all kinds.</h2>
       <p class="section-body">Environmental Intelligence is about a place. Operational Intelligence is about how an organization works, and it is not restricted to property or to any industry. If your work can be described, it can be understood.</p>
 
-      <p class="who-group-label">Land, water and public ground</p>
-      <div class="who-grid">
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🌾</span><span class="who-label">Farms</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🌱</span><span class="who-label">Nurseries</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🍇</span><span class="who-label">Vineyards</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🌲</span><span class="who-label">Conservation Land</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🏛</span><span class="who-label">Municipalities</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">⚡</span><span class="who-label">Infrastructure</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🤝</span><span class="who-label">Community Organizations</span></div>
+      <div class="who-row">
+        <p class="who-label">Land, water and public ground</p>
+        <div class="who-chips">
+          <span class="who-chip">Farms</span>
+          <span class="who-chip">Nurseries</span>
+          <span class="who-chip">Vineyards</span>
+          <span class="who-chip">Orchards</span>
+          <span class="who-chip">Gardens</span>
+          <span class="who-chip">Conservation Land</span>
+          <span class="who-chip">Municipalities</span>
+          <span class="who-chip">Infrastructure</span>
+          <span class="who-chip">Community Organizations</span>
+        </div>
       </div>
 
-      <p class="who-group-label">Operations of any kind, anywhere</p>
-      <div class="who-grid">
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🧾</span><span class="who-label">Service Businesses</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🔧</span><span class="who-label">Skilled Trades</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">⚙️</span><span class="who-label">Manufacturing</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">📦</span><span class="who-label">Distribution</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🏪</span><span class="who-label">Retail</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🏢</span><span class="who-label">Commercial Operations</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">🏠</span><span class="who-label">Independent Businesses</span></div>
-        <div class="who-card"><span class="who-icon" aria-hidden="true">💻</span><span class="who-label">Digital Enterprises</span></div>
+      <div class="who-row">
+        <p class="who-label">Operations of any kind, anywhere</p>
+        <div class="who-chips">
+          <span class="who-chip">Service Businesses</span>
+          <span class="who-chip">Skilled Trades</span>
+          <span class="who-chip">Manufacturing</span>
+          <span class="who-chip">Distribution</span>
+          <span class="who-chip">Retail</span>
+          <span class="who-chip">Commercial Operations</span>
+          <span class="who-chip">Independent Businesses</span>
+          <span class="who-chip">Digital Enterprises</span>
+        </div>
+      </div>
+
+      <div class="who-row">
+        <p class="who-label">Individuals and households</p>
+        <div class="who-chips">
+          <span class="who-chip">Homeowners</span>
+          <span class="who-chip">Land Stewards</span>
+          <span class="who-chip">Gardeners</span>
+          <span class="who-chip">Researchers</span>
+          <span class="who-chip">Travelers</span>
+          <span class="who-chip">The Curious</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- EARTHFIRST LIVE -->
-  <section id="live">
+  <!-- PUBLICATIONS -->
+  <section id="publications" class="band">
+    <div class="container-wide">
+      <p class="section-label">Publications</p>
+      <div class="rule"></div>
+      <h2 class="section-heading">Public intelligence, published in the open.</h2>
+      <p class="section-body">EarthFirst publishes its environmental and operational understanding as Readings, Briefs and Method Notes. Each one states what it establishes, what it does not, and where the evidence came from.</p>
+
+      <div class="pub-grid">
+        <div class="pub-teaser">
+          <p class="pub-name">Readings</p>
+          <p class="pub-desc">What a body of evidence shows about a place, a condition or an operation, and how confident the reading is.</p>
+        </div>
+        <div class="pub-teaser">
+          <p class="pub-name">Briefs</p>
+          <p class="pub-desc">A bounded treatment of one question, written for a decision rather than for interest.</p>
+        </div>
+        <div class="pub-teaser">
+          <p class="pub-name">Method Notes</p>
+          <p class="pub-desc">How EarthFirst establishes what it claims: what is measured, what is inferred, and where the limits sit.</p>
+        </div>
+      </div>
+
+      <a href="/publications/" class="btn-quiet" style="margin-top: 30px; display: inline-flex;" data-ef="publications_index">Read the publications →</a>
+    </div>
+  </section>
+
+  <!-- LIVE -->
+  <section id="live" class="band">
     <div class="live-inner">
       <p class="section-label">EarthFirst Live</p>
       <h2 class="section-heading">Earth, in all its forms.</h2>
@@ -1109,50 +1481,15 @@
     </div>
   </section>
 
-  <!-- PUBLICATIONS -->
-  <section id="publications">
-    <div class="container-wide">
-      <p class="section-label">Publications</p>
-      <div class="divider"></div>
-      <h2 class="section-heading">Public intelligence, published in the open.</h2>
-      <p class="section-body">EarthFirst publishes its environmental and operational understanding as Readings, Briefs and Method Notes. Each one states what it establishes, what it does not, and where the evidence came from.</p>
-
-      <div class="pub-teaser-grid">
-        <div class="pub-teaser">
-          <p class="pub-teaser-name">Readings</p>
-          <p class="pub-teaser-desc">What a body of evidence shows about a place, a condition or an operation, and how confident the reading is.</p>
-        </div>
-        <div class="pub-teaser">
-          <p class="pub-teaser-name">Briefs</p>
-          <p class="pub-teaser-desc">A bounded treatment of one question, written for a decision rather than for interest.</p>
-        </div>
-        <div class="pub-teaser">
-          <p class="pub-teaser-name">Method Notes</p>
-          <p class="pub-teaser-desc">How EarthFirst establishes what it claims: what is measured, what is inferred, and where the limits sit.</p>
-        </div>
-      </div>
-
-      <a href="/publications/" class="btn-outline" style="margin-top: 32px; display: inline-flex;" data-ef="publications_index">Read the publications →</a>
-    </div>
-  </section>
-
-  <!-- ACCEPTING -->
-  <section id="accepting">
-    <div class="container">
-      <p class="section-label">Availability</p>
-      <h2 class="section-heading">Currently accepting new inquiries</h2>
-      <p class="section-body">EarthFirst works with a limited number of engagements at a time. Tell us what you are trying to understand, and we will confirm whether we can help.</p>
-      <a href="#intake" class="btn-light" data-ef="accepting_intake">Start with a question →</a>
-    </div>
-  </section>
-
   <!-- INTAKE -->
-  <section id="intake">
+  <section id="intake" class="band">
     <div class="intake-inner">
       <p class="section-label">Intake</p>
-      <div class="divider"></div>
+      <div class="rule"></div>
       <h2 class="section-heading">What are you trying to understand?</h2>
       <p class="intake-sub">Four questions. A person reads every response.</p>
+
+      <p class="section-body" style="font-size: 15px; margin-bottom: 8px;">Depending on what you describe, the pathway may draw on intelligence EarthFirst already holds, require research or an assessment, require field observations where coverage permits, involve an examination of your operation, or need additional evidence before an answer is possible. We will tell you which, and where we cannot help.</p>
 
       <div class="sent-banner" id="sent-banner">
         <strong>Received.</strong> Your inquiry has been sent. A written response follows after review.
@@ -1162,7 +1499,7 @@
         action="https://formsubmit.co/contact@earthfirstevo.com"
         method="POST"
         id="intake-form"
-        style="margin-top: 36px;"
+        style="margin-top: 32px;"
       >
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_subject" value="New EarthFirst inquiry — intake" />
@@ -1259,7 +1596,7 @@
           </div>
         </div>
 
-        <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 32px;">Send →</button>
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 30px;">Send →</button>
 
         <p class="form-note">We use this only to respond to your inquiry. EarthFirst does not hold evidence everywhere: where we hold none bearing on your question, we will tell you.</p>
       </form>
@@ -1272,11 +1609,110 @@
   <footer>
     <a href="#" class="footer-wordmark">EarthFirst <span>Evo</span></a>
     <div class="footer-right">
-      <a href="mailto:contact@earthfirstevo.com">contact@earthfirstevo.com</a> · <a href="/publications/">Publications</a><br />
+      <a href="mailto:contact@earthfirstevo.com">contact@earthfirstevo.com</a> · <a href="/publications/">Publications</a> · <a href="/live/">Live</a><br />
       <span>© 2026 EarthFirst. All rights reserved.</span>
       <span class="privacy-line">This site records aggregate page events only. No cookies, no individual tracking, no cross-site identification.</span>
     </div>
   </footer>
+
+  <script>
+    /* ─────────────────────────────────────────────────────────────
+       Subject fragments.
+
+       Every panel's text is already in the delivered HTML, so the
+       page is complete and readable with no script at all. This only
+       decides which one is shown, and it starts on the first.
+       ───────────────────────────────────────────────────────────── */
+    (function () {
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-topic]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+      if (!chips.length || !panels.length) { return; }
+
+      function select(topic, moveFocus) {
+        chips.forEach(function (chip) {
+          var on = chip.getAttribute('data-topic') === topic;
+          chip.setAttribute('aria-selected', on ? 'true' : 'false');
+          chip.setAttribute('tabindex', on ? '0' : '-1');
+          if (on && moveFocus) { chip.focus(); }
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.id !== 'panel-' + topic;
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          select(chip.getAttribute('data-topic'), false);
+        });
+        chip.addEventListener('keydown', function (event) {
+          var index = chips.indexOf(chip);
+          var next = null;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { next = (index + 1) % chips.length; }
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { next = (index - 1 + chips.length) % chips.length; }
+          if (event.key === 'Home') { next = 0; }
+          if (event.key === 'End') { next = chips.length - 1; }
+          if (next === null) { return; }
+          event.preventDefault();
+          select(chips[next].getAttribute('data-topic'), true);
+        });
+      });
+
+      select(chips[0].getAttribute('data-topic'), false);
+    })();
+
+    /* ─────────────────────────────────────────────────────────────
+       Moving promotional language.
+
+       One line at a time, from a fixed list. It carries no
+       information the rest of the page does not also state, so it is
+       stopped entirely when motion is reduced.
+       ───────────────────────────────────────────────────────────── */
+    (function () {
+      var el = document.getElementById('phrase');
+      if (!el) { return; }
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { return; }
+
+      var phrases = [
+        'Discover what kinds of rock and mineral occur where you live.',
+        'Learn more about the trees growing in your neighborhood.',
+        'Understand your soil, and what could grow well on your land.',
+        'Get acquainted with the conditions that bring your region its rain, snow and storms.',
+        'See what the sky has been doing over the ground you stand on.',
+        'Follow what the Sun and the near-Earth environment have been doing.',
+        'Understand how your own operation actually works.',
+        'Find out what the evidence about your place does, and does not, establish.'
+      ];
+
+      var index = 0;
+      var timer = null;
+
+      function step() {
+        index = (index + 1) % phrases.length;
+        el.style.opacity = '0';
+        window.setTimeout(function () {
+          el.textContent = phrases[index];
+          el.style.opacity = '1';
+        }, 600);
+      }
+
+      function start() {
+        if (timer) { return; }
+        timer = window.setInterval(step, 6200);
+      }
+
+      function stop() {
+        window.clearInterval(timer);
+        timer = null;
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { stop(); } else { start(); }
+      });
+
+      start();
+    })();
+  </script>
 
   <script>
     /* ─────────────────────────────────────────────────────────────
@@ -1329,6 +1765,13 @@
           window.efEvent('intake_completed');
         });
       }
+
+      /* Subject fragments: which ones visitors actually reach for */
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-topic]'), function (chip) {
+        chip.addEventListener('click', function () {
+          window.efEvent('subject_opened', { subject: chip.getAttribute('data-topic') });
+        });
+      });
 
       /* Outbound intent from calls to action */
       document.addEventListener('click', function (e) {
