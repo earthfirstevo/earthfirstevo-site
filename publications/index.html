@@ -508,8 +508,14 @@
         <!-- THE LIST IS WRITTEN FROM THE PUBLISHING RECORD WHEN A PUBLICATION IS RENDERED,
              so every published reading is present here without a separate editing step. The
              feed script below can only add an entry that is not already listed; it never
-             removes one and never replaces the list with an empty state. -->
+             removes one. The empty state is written only when there is nothing to list. -->
         <div class="pub-list" id="pub-list">
+          <a class="pub-item" href="/publications/readings/burned-peatland-rewetting-methane.html">
+            <span class="type-badge">Reading</span>
+            <h3 class="pub-item-title">Rewetting Peatland Usually Raises Methane. Severe Fire Changes That.</h3>
+            <p class="pub-item-standfirst">A study found that severely burned peat releases more than 90 percent less methane after rewetting than unburned peat does. What was measured, what was not, and why a site's history turns out to matter more than expected.</p>
+            <p class="pub-item-meta">EarthFirst · 12 December 2026</p>
+          </a>
           <a class="pub-item" href="/publications/readings/antarctic-ice-shelf-warming-thresholds.html">
             <span class="type-badge">Reading</span>
             <h3 class="pub-item-title">Antarctic Ice Shelves and the Warming Thresholds Beneath Them</h3>
@@ -535,7 +541,6 @@
             <p class="pub-item-meta">EarthFirst · 3 December 2026</p>
           </a>
         </div>
-        <p class="pub-item-standfirst" id="pub-empty" hidden>No publications have been authorized yet.</p>
       </div>
     </section>
 
@@ -563,12 +568,13 @@
   <script>
     // Non-destructive feed top-up. The list above is already written from the publishing record;
     // this only appends a published item that is not yet in the markup, so a newly authorized
-    // reading can appear before the next deploy. It never removes an entry and never shows the
-    // empty state while entries exist.
+    // reading can appear before the next deploy. It never removes an entry.
+    //
+    // THE EMPTY STATE IS DECIDED BY THE LIST ITSELF. If the list holds an entry, no empty
+    // message exists on the page at all; it is created only when the list is genuinely empty.
     (function () {
       var FEED = 'https://earth-first-evo-ba608307.base44.app/functions/publicPublications';
       var list = document.getElementById('pub-list');
-      var empty = document.getElementById('pub-empty');
       if (!list) { return; }
       function esc(value) {
         return String(value == null ? '' : value).replace(/[&<>"]/g, function (c) {
@@ -578,11 +584,29 @@
       function hrefOf(path) {
         try { return new URL(path, location.origin).pathname; } catch (e) { return path; }
       }
+      function settle() {
+        var empty = document.getElementById('pub-empty');
+        if (list.querySelectorAll('a.pub-item').length) {
+          if (empty && empty.parentNode) { empty.parentNode.removeChild(empty); }
+          list.hidden = false;
+          return;
+        }
+        if (!empty) {
+          empty = document.createElement('p');
+          empty.className = 'pub-item-standfirst';
+          empty.id = 'pub-empty';
+          empty.textContent = 'No publications have been authorized yet.';
+          list.parentNode.insertBefore(empty, list.nextSibling);
+        }
+        empty.hidden = false;
+        list.hidden = true;
+      }
+      settle();
       fetch(FEED, { headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) { throw new Error('feed'); } return r.json(); })
         .then(function (data) {
           var items = (data && data.publications) || [];
-          if (!items.length) { return; }
+          if (!items.length) { settle(); return; }
           var known = {};
           Array.prototype.forEach.call(list.querySelectorAll('a.pub-item'), function (a) {
             known[hrefOf(a.getAttribute('href'))] = true;
@@ -598,8 +622,7 @@
                 + '</a>';
             }).join(''));
           }
-          list.hidden = false;
-          if (empty) { empty.hidden = true; }
+          settle();
         })
         .catch(function () {
           // The written list stands. Nothing is hidden and nothing is claimed.
