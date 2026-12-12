@@ -10,7 +10,7 @@
 
   <link rel="canonical" href="https://www.earthfirstevo.com/publications/" />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%233A6B47'/><circle cx='16' cy='16' r='8' fill='%23F7F4EF'/><circle cx='16' cy='16' r='5' fill='%233A6B47'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080e16'/><circle cx='16' cy='16' r='8' fill='none' stroke='%238fe3ff' stroke-width='1.5'/><circle cx='16' cy='16' r='3' fill='%238fe3ff'/></svg>" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.earthfirstevo.com/publications/" />
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Readings, Briefs and Method Notes, published with sources and stated limits." />
   <meta name="twitter:image" content="https://www.earthfirstevo.com/og-image.png" />
 
-  <meta name="theme-color" content="#3A6B47" />
+  <meta name="theme-color" content="#060a10" />
 
   <!-- Vercel Web Analytics. Page views only: no custom events, no personal data. -->
   <script>
@@ -56,82 +56,367 @@
   <link rel="stylesheet" href="../assets/publications.css" />
   <style>
     /* ─────────────────────────────────────────────────────────────
-       THE READING ROOM (index only).
+       THE READING ROOM — index only.
 
        The institution's entrance is a blue-gray spatial environment.
-       This page is its scholarly counterpart: the masthead carries
-       that atmosphere, and the catalogue beneath it stays on paper,
-       where long-form reading belongs. Article pages are unchanged.
-       Scoped to this page; site.css and publications.css are shared
-       with the readings and are not edited here.
+       This page is its scholarly counterpart: the same palette,
+       typography, translucent surfaces and identity, held to a
+       quieter register. The catalogue reads as an index rather than
+       a set of tiles, and the masthead carries the orbital mark.
+
+       Everything is scoped to body.pub-index so site.css and
+       publications.css remain untouched for the article pages,
+       which keep their paper reading environment.
        ───────────────────────────────────────────────────────────── */
-    .pub-hero {
-      position: relative;
-      padding-top: 152px;
-      padding-bottom: 88px;
-      background:
-        radial-gradient(95% 130% at 50% 122%, rgba(96, 158, 196, 0.22) 0%, rgba(96, 158, 196, 0) 68%),
-        radial-gradient(70% 50% at 50% 0%, rgba(76, 138, 186, 0.18) 0%, rgba(76, 138, 186, 0) 72%),
-        linear-gradient(180deg, #060a10 0%, #08111a 55%, #0a1622 100%);
-      border-bottom: 1px solid rgba(150, 196, 230, 0.16);
-      overflow: hidden;
+
+    body.pub-index {
+      --bg:         #060a10;
+      --bg-alt:     #08111a;
+      --text:       #e9f0f7;
+      --text-mid:   rgba(233, 240, 247, 0.74);
+      --text-muted: rgba(233, 240, 247, 0.52);
+      --accent:     #6fd3e8;
+      --accent-lt:  rgba(126, 190, 226, 0.08);
+      --border:     rgba(150, 196, 230, 0.16);
+      --line:       rgba(150, 196, 230, 0.16);
+      --line-soft:  rgba(150, 196, 230, 0.09);
+      --line-lit:   rgba(170, 224, 255, 0.42);
+      --glow:       #8fe3ff;
+
+      background: var(--bg);
+      color: var(--text);
     }
 
-    .pub-hero::after {
+    /* ── THE SPATIAL ENVIRONMENT ──
+       Atmosphere only: gradients, a faint grain, two orbital arcs.
+       No images, no canvas, no animation. */
+    .pub-sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(120% 66% at 50% 106%, rgba(96, 158, 196, 0.18) 0%, rgba(96, 158, 196, 0) 62%),
+        radial-gradient(70% 46% at 50% 0%, rgba(76, 138, 186, 0.13) 0%, rgba(76, 138, 186, 0) 72%),
+        linear-gradient(180deg, #060a10 0%, #08111a 45%, #0a1622 100%);
+    }
+
+    .pub-sky::after {
       content: '';
       position: absolute;
       inset: 0;
-      pointer-events: none;
       background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px);
       background-size: 3px 3px;
       opacity: 0.4;
     }
 
-    .pub-hero .container-wide { position: relative; z-index: 1; }
+    .pub-orbit {
+      position: absolute;
+      left: 50%;
+      border: 1px solid rgba(150, 200, 235, 0.09);
+      border-radius: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+    }
+    .pub-orbit-a { bottom: -36%; width: 180%; height: 76%; }
+    .pub-orbit-b { bottom: -32%; width: 126%; height: 60%; border-color: rgba(150, 200, 235, 0.06); }
 
-    .pub-hero .section-label { color: #6fd3e8; letter-spacing: 0.2em; }
+    body.pub-index main,
+    body.pub-index footer { position: relative; z-index: 1; }
 
-    .pub-hero h1 {
-      color: #e9f0f7;
-      font-size: clamp(30px, 4.2vw, 46px);
+    body.pub-index a:focus-visible,
+    body.pub-index button:focus-visible {
+      outline: 2px solid var(--glow);
+      outline-offset: 3px;
     }
 
-    .pub-hero .pub-sub { color: rgba(233, 240, 247, 0.72); }
+    /* ── NAV ── */
+    body.pub-index nav {
+      background: rgba(6, 10, 16, 0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-soft);
+    }
 
-    .pub-hero::before {
+    body.pub-index .nav-wordmark { color: var(--text); }
+    body.pub-index .nav-wordmark span { color: var(--accent); font-style: italic; }
+
+    body.pub-index .nav-link {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-mid);
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+    }
+    body.pub-index .nav-link:hover { color: var(--glow); }
+
+    body.pub-index .btn-primary {
+      background: rgba(143, 227, 255, 0.12);
+      color: #d9f4ff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border: 1px solid var(--line-lit);
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    body.pub-index .btn-primary:hover {
+      background: rgba(143, 227, 255, 0.22);
+      border-color: var(--glow);
+    }
+
+    /* ── SECTION RHYTHM ── */
+    body.pub-index section { padding: 84px 32px; }
+
+    body.pub-index .band { border-top: 1px solid var(--line-soft); }
+
+    body.pub-index .band-alt {
+      background:
+        radial-gradient(90% 130% at 50% 118%, rgba(96, 158, 196, 0.13) 0%, rgba(96, 158, 196, 0) 70%),
+        rgba(8, 17, 26, 0.55);
+    }
+
+    body.pub-index section.section-tight { padding-top: 64px; }
+
+    body.pub-index .section-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+
+    body.pub-index .section-heading {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 400;
+      line-height: 1.24;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    body.pub-index .section-body {
+      font-size: 16.5px;
+      line-height: 1.8;
+      color: var(--text-mid);
+    }
+
+    body.pub-index .divider {
+      width: 44px;
+      height: 1px;
+      background: var(--line-lit);
+      margin-bottom: 30px;
+    }
+
+    /* ── MASTHEAD ── */
+    body.pub-index .pub-hero {
+      position: relative;
+      padding-top: 148px;
+      padding-bottom: 74px;
+      background: radial-gradient(92% 120% at 50% 120%, rgba(96, 158, 196, 0.17) 0%, rgba(96, 158, 196, 0) 70%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    body.pub-index .pub-hero::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(180, 232, 255, 0.5), transparent);
+      background: linear-gradient(90deg, transparent, rgba(180, 232, 255, 0.45), transparent);
     }
 
-    /* The catalogue, refined: a fine rule that lights on approach. */
-    .pub-item {
-      border-top: 1px solid var(--border);
-      padding-left: 0;
-      transition: opacity 0.2s ease, padding-left 0.2s ease, border-color 0.2s ease;
+    .pub-mark {
+      display: block;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 24px;
+      color: var(--glow);
+      opacity: 0.88;
     }
 
-    .pub-item:hover {
+    body.pub-index .pub-hero h1 {
+      color: var(--text);
+      font-weight: 400;
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -0.015em;
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+
+    body.pub-index .pub-hero .pub-sub {
+      color: var(--text-mid);
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 660px;
+    }
+
+    /* ── CATEGORIES ── */
+    body.pub-index .cat-grid { gap: 16px; margin-top: 40px; }
+
+    body.pub-index .cat-card {
+      position: relative;
+      background: rgba(126, 178, 214, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 30px 26px 26px;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    body.pub-index .cat-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(180, 232, 255, 0.55), transparent);
+    }
+
+    body.pub-index .cat-card:hover {
+      background: rgba(126, 190, 226, 0.07);
+      border-color: var(--line-lit);
+    }
+
+    body.pub-index .cat-name {
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    body.pub-index .cat-desc {
+      color: var(--text-mid);
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    body.pub-index .cat-count {
+      color: var(--text-muted);
+      border-top: 1px solid var(--line-soft);
+      letter-spacing: 0.14em;
+      margin-top: 22px;
+      padding-top: 15px;
+    }
+
+    /* ── EDITORIAL STANDARD ── */
+    body.pub-index .article-body {
+      color: var(--text-mid);
+      font-size: 16px;
+      line-height: 1.82;
+    }
+
+    body.pub-index .article-body h2 {
+      color: var(--text);
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    body.pub-index .callout {
+      background: rgba(126, 190, 226, 0.07);
+      border-left: 2px solid var(--line-lit);
+      border-radius: 3px;
+      color: var(--text-mid);
+      font-size: 15px;
+      line-height: 1.78;
+    }
+
+    body.pub-index .callout strong { color: var(--text); font-weight: 500; }
+
+    /* ── CATALOGUE ──
+       An index, not a set of cards: hairline rules, a lit edge on
+       approach, and the type doing the work. */
+    body.pub-index .pub-list { margin-top: 34px; }
+
+    body.pub-index .pub-item {
+      border-top: 1px solid var(--line);
+      border-bottom: none;
+      padding: 26px 0;
+      transition: background 0.2s ease, padding-left 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.pub-index .pub-item:hover {
       opacity: 1;
-      padding-left: 10px;
-      border-top-color: var(--accent);
+      background: rgba(126, 190, 226, 0.05);
+      padding-left: 12px;
+      box-shadow: inset 2px 0 0 var(--line-lit);
     }
 
-    .pub-item:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
+    body.pub-index .pub-item:last-child { border-bottom: 1px solid var(--line); }
+
+    body.pub-index .type-badge {
+      color: var(--accent);
+      border-color: rgba(111, 211, 232, 0.45);
+      background: rgba(143, 227, 255, 0.05);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      padding: 3px 11px;
+      margin-bottom: 12px;
     }
+
+    body.pub-index .pub-item-title {
+      color: var(--text);
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.32;
+      margin-bottom: 8px;
+    }
+
+    body.pub-index .pub-item-standfirst {
+      color: var(--text-mid);
+      font-size: 14.5px;
+      line-height: 1.72;
+      max-width: 700px;
+      margin-bottom: 10px;
+    }
+
+    body.pub-index .pub-item-meta {
+      color: var(--text-muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── INTAKE ── */
+    body.pub-index #ask {
+      background:
+        radial-gradient(90% 130% at 50% 118%, rgba(96, 158, 196, 0.16) 0%, rgba(96, 158, 196, 0) 70%),
+        rgba(8, 17, 26, 0.62);
+    }
+
+    body.pub-index .pub-cta { margin-top: 30px; display: inline-flex; }
+
+    /* ── FOOTER ── */
+    body.pub-index footer {
+      background: rgba(6, 10, 16, 0.62);
+      border-top: 1px solid var(--line-soft);
+    }
+
+    body.pub-index .footer-wordmark { color: var(--text); }
+    body.pub-index .footer-wordmark span { color: var(--accent); font-style: italic; }
+
+    body.pub-index .footer-right,
+    body.pub-index .footer-right a { color: var(--text-muted); }
+    body.pub-index .footer-right a:hover { color: var(--glow); }
 
     @media (max-width: 768px) {
-      .pub-hero { padding-top: 124px; padding-bottom: 60px; }
+      body.pub-index section { padding: 64px 20px; }
+      body.pub-index .pub-hero { padding-top: 124px; padding-bottom: 56px; }
+      body.pub-index nav { padding: 0 18px; }
+      body.pub-index section.section-tight { padding-top: 52px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.pub-index *,
+      body.pub-index *::before,
+      body.pub-index *::after {
+        transition-duration: 0.001ms !important;
+      }
     }
   </style>
 </head>
-<body>
+<body class="pub-index">
 
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="pub-sky" aria-hidden="true">
+    <div class="pub-orbit pub-orbit-a"></div>
+    <div class="pub-orbit pub-orbit-b"></div>
+  </div>
 
   <nav>
     <a href="../" class="nav-wordmark">EarthFirst <span>Evo</span></a>
@@ -144,9 +429,14 @@
 
   <main id="main">
 
-    <!-- HERO -->
+    <!-- MASTHEAD -->
     <section class="pub-hero">
       <div class="container-wide">
+        <svg class="pub-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="24" cy="24" r="15" />
+          <ellipse cx="24" cy="24" rx="15" ry="5.5" transform="rotate(-18 24 24)" />
+          <circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none" />
+        </svg>
         <p class="section-label">Publications</p>
         <h1>Public intelligence, published in the open.</h1>
         <p class="pub-sub">EarthFirst publishes what it understands about environmental conditions and operational circumstances as Readings, Briefs and Method Notes. Each one states what it establishes, what it does not, and where the evidence came from.</p>
@@ -154,7 +444,7 @@
     </section>
 
     <!-- WHAT WE PUBLISH -->
-    <section id="kinds" style="padding-top: 0;">
+    <section id="kinds" class="section-tight">
       <div class="container-wide">
         <p class="section-label">What We Publish</p>
         <div class="divider"></div>
@@ -185,7 +475,7 @@
     </section>
 
     <!-- EDITORIAL STANDARD -->
-    <section id="standard" style="background: var(--bg-alt);">
+    <section id="standard" class="band band-alt">
       <div class="container">
         <p class="section-label">Editorial Standard</p>
         <div class="divider"></div>
@@ -209,7 +499,7 @@
     </section>
 
     <!-- PUBLISHED -->
-    <section id="published">
+    <section id="published" class="band">
       <div class="container-wide">
         <p class="section-label">Published</p>
         <div class="divider"></div>
@@ -250,12 +540,12 @@
     </section>
 
     <!-- INTAKE -->
-    <section id="ask" style="background: var(--bg-alt);">
+    <section id="ask" class="band band-alt">
       <div class="container">
         <p class="section-label">If Your Question Is Your Own</p>
         <h2 class="section-heading">Public understanding is not an answer about your situation.</h2>
         <p class="section-body">A publication explains what EarthFirst understands in general. If you need to know what the evidence establishes about your operation, your property, or a decision in front of you, that is a different piece of work.</p>
-        <a href="../#intake" class="btn-primary" style="margin-top: 32px; display: inline-flex;" data-ef="pub_index_intake">What are you trying to understand?</a>
+        <a href="../#intake" class="btn-primary pub-cta" data-ef="pub_index_intake">What are you trying to understand?</a>
       </div>
     </section>
 
