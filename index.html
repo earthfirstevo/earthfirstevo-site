@@ -400,7 +400,7 @@
     /* ── TILES ── */
     .tiles {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       max-width: 780px;
       margin: 30px auto 0;
@@ -568,6 +568,17 @@
       font-size: 13.5px;
       line-height: 1.7;
       color: var(--text-mid);
+    }
+
+    /* The selected subject opens the inquiry: this is the step from
+       understanding a subject to beginning one's own question about it. */
+    .panel-cta { margin-top: 18px; }
+
+    .panel-cta .btn-quiet {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 13px;
     }
 
     /* ── SERVICES ── */
@@ -1018,7 +1029,10 @@
       section { padding: 64px 20px; }
       #entrance { padding: 112px 20px 56px; min-height: auto; }
       .holo { padding: 34px 22px 30px; }
-      .tiles { grid-template-columns: 1fr 1fr; }
+      .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .tile { padding: 16px 8px 14px; gap: 6px; }
+      .tile-label { font-size: 12px; }
+      .tile-sub { font-size: 9px; letter-spacing: 0.06em; }
       .tier-grid { grid-template-columns: 1fr; }
       .flow-grid { grid-template-columns: 1fr; }
       .panel { padding: 26px 20px 24px; }
@@ -1036,6 +1050,9 @@
       .nav-link { font-size: 11.5px; }
       nav .btn-primary { padding: 8px 12px; font-size: 11.5px; }
       .chip { font-size: 12px; padding: 8px 13px; }
+      .tile { padding: 14px 6px 12px; }
+      .tile-label { font-size: 11px; }
+      .tile-sub { font-size: 8.5px; letter-spacing: 0.04em; }
     }
 
     /* Motion is optional. Nothing here carries meaning that only movement conveys. */
@@ -1091,11 +1108,6 @@
       </div>
 
       <div class="tiles">
-        <a href="#entrance" class="tile" data-ef="tile_main">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span class="tile-label">Main Page</span>
-          <span class="tile-sub">Main Menu</span>
-        </a>
         <a href="#intake" class="tile" data-ef="tile_intake">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
           <span class="tile-label">I'm Interested</span>
@@ -1155,6 +1167,7 @@
             <div><dt>What it takes</dt><dd>Existing intelligence and regional research. Direct observation where coverage permits.</dd></div>
             <div><dt>What it does not establish</dt><dd>A mining, engineering or construction survey. Where the evidence is regional, it is stated as regional.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="rocks" data-ef="subject_inquiry_rocks">Begin an inquiry about rocks and minerals →</a></p>
         </article>
 
         <article class="panel" id="panel-trees" role="tabpanel" aria-labelledby="chip-trees" tabindex="0">
@@ -1166,6 +1179,7 @@
             <div><dt>What it takes</dt><dd>Existing records and analysis. A site visit when the question is about your specific ground.</dd></div>
             <div><dt>What it does not establish</dt><dd>A complete inventory of your property unless that property has actually been observed.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="trees" data-ef="subject_inquiry_trees">Begin an inquiry about trees →</a></p>
         </article>
 
         <article class="panel" id="panel-soil" role="tabpanel" aria-labelledby="chip-soil" tabindex="0">
@@ -1177,6 +1191,7 @@
             <div><dt>What it takes</dt><dd>Analysis from existing evidence. Field observation, and where needed a sample, for questions that require measurement.</dd></div>
             <div><dt>What it does not establish</dt><dd>Soil chemistry or contamination results. Those require samples, and we will say so rather than estimate.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="soil" data-ef="subject_inquiry_soil">Begin an inquiry about soil →</a></p>
         </article>
 
         <article class="panel" id="panel-atmosphere" role="tabpanel" aria-labelledby="chip-atmosphere" tabindex="0">
@@ -1188,6 +1203,7 @@
             <div><dt>What it takes</dt><dd>Externally sourced data acquired for your coordinates, plus interpretation. Explicitly labelled as external, not observed.</dd></div>
             <div><dt>What it does not establish</dt><dd>A measurement taken over your roof. A regional picture is not a local instrument reading.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="atmosphere" data-ef="subject_inquiry_atmosphere">Begin an inquiry about the atmosphere →</a></p>
         </article>
 
         <article class="panel" id="panel-sky" role="tabpanel" aria-labelledby="chip-sky" tabindex="0">
@@ -1199,6 +1215,7 @@
             <div><dt>What it takes</dt><dd>Externally sourced weather data for your region, examined against what EarthFirst holds.</dd></div>
             <div><dt>What it does not establish</dt><dd>A forecast service or a safety warning. Decisions about safety belong with official sources.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="sky" data-ef="subject_inquiry_sky">Begin an inquiry about the sky →</a></p>
         </article>
 
         <article class="panel" id="panel-space" role="tabpanel" aria-labelledby="chip-space" tabindex="0">
@@ -1210,6 +1227,7 @@
             <div><dt>What it takes</dt><dd>Data already held, plus interpretation against your question.</dd></div>
             <div><dt>What it does not establish</dt><dd>A prediction of what you personally will experience, or a cause for every effect observed.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="space" data-ef="subject_inquiry_space">Begin an inquiry about space →</a></p>
         </article>
 
         <article class="panel" id="panel-water" role="tabpanel" aria-labelledby="chip-water" tabindex="0">
@@ -1221,6 +1239,7 @@
             <div><dt>What it takes</dt><dd>Existing records and analysis. Field observation, or a sample, where a specific measurement is required.</dd></div>
             <div><dt>What it does not establish</dt><dd>A water-quality test result or a safety determination for swimming, drinking or fishing.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="water" data-ef="subject_inquiry_water">Begin an inquiry about water →</a></p>
         </article>
 
         <article class="panel" id="panel-operation" role="tabpanel" aria-labelledby="chip-operation" tabindex="0">
@@ -1232,6 +1251,7 @@
             <div><dt>What it takes</dt><dd>Conversation and access to how the work actually runs. No site visit required.</dd></div>
             <div><dt>What it does not establish</dt><dd>Savings or improvements claimed before the examination. Understanding comes first; recommendations follow evidence.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="operation" data-ef="subject_inquiry_operation">Begin an inquiry about your operation →</a></p>
         </article>
 
         <article class="panel" id="panel-region" role="tabpanel" aria-labelledby="chip-region" tabindex="0">
@@ -1243,6 +1263,7 @@
             <div><dt>What it takes</dt><dd>Existing regional research, extended where your question reaches beyond it.</dd></div>
             <div><dt>What it does not establish</dt><dd>A guarantee that a place will suit you. Regional viability is not a prediction of success.</dd></div>
           </dl>
+          <p class="panel-cta"><a class="btn-quiet" href="#intake" data-subject="region" data-ef="subject_inquiry_region">Begin an inquiry about your region →</a></p>
         </article>
 
       </div>
@@ -1506,6 +1527,28 @@
         <input type="hidden" name="_next" value="https://www.earthfirstevo.com?sent=true" />
         <input type="hidden" name="_template" value="table" />
 
+        <!-- Subject — carried from the subjects above, so a visitor never
+             chooses the same thing twice. -->
+        <div class="q-block" id="subject-block">
+          <p class="q-num">Subject</p>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="subject">What is your question about?</label>
+            <select id="subject" name="subject">
+              <option value="Not sure yet" selected>I am not sure yet</option>
+              <option value="Rocks and minerals">Rocks &amp; minerals</option>
+              <option value="Trees">Trees</option>
+              <option value="Soil">Soil</option>
+              <option value="Atmosphere">Atmosphere</option>
+              <option value="Sky">Sky</option>
+              <option value="Space">Space</option>
+              <option value="Water">Water</option>
+              <option value="Your operation">Your operation</option>
+              <option value="Your region">Your region</option>
+            </select>
+            <p class="hint" id="subject-hint">Choose the subject your question is about. If you selected one above, it is already set here.</p>
+          </div>
+        </div>
+
         <!-- Q1 -->
         <div class="q-block">
           <p class="q-num">Question 1</p>
@@ -1624,9 +1667,42 @@
        decides which one is shown, and it starts on the first.
        ───────────────────────────────────────────────────────────── */
     (function () {
+      var SUBJECTS = {
+        rocks: 'Rocks and minerals',
+        trees: 'Trees',
+        soil: 'Soil',
+        atmosphere: 'Atmosphere',
+        sky: 'Sky',
+        space: 'Space',
+        water: 'Water',
+        operation: 'Your operation',
+        region: 'Your region'
+      };
+
       var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-topic]'));
       var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
       if (!chips.length || !panels.length) { return; }
+
+      /* The selected subject is the beginning of the visitor's own inquiry,
+         not a navigation element: choosing one establishes it in the intake
+         form, so nothing is chosen or entered twice. */
+      var subjectField = document.getElementById('subject');
+      var subjectHint = document.getElementById('subject-hint');
+      var questionField = document.getElementById('understanding');
+      var hintDefault = subjectHint ? subjectHint.textContent : '';
+      var questionDefault = questionField ? questionField.placeholder : '';
+
+      function carry(topic) {
+        var label = SUBJECTS[topic];
+        if (!label) { return; }
+        if (subjectField) { subjectField.value = label; }
+        if (subjectHint) {
+          subjectHint.textContent = 'Carried from the subject you selected above: ' + label + '. Change it here if your question is about something else.';
+        }
+        if (questionField) {
+          questionField.placeholder = 'What would you like to understand about ' + label.charAt(0).toLowerCase() + label.slice(1) + '?';
+        }
+      }
 
       function select(topic, moveFocus) {
         chips.forEach(function (chip) {
@@ -1642,7 +1718,9 @@
 
       chips.forEach(function (chip) {
         chip.addEventListener('click', function () {
-          select(chip.getAttribute('data-topic'), false);
+          var topic = chip.getAttribute('data-topic');
+          select(topic, false);
+          carry(topic);
         });
         chip.addEventListener('keydown', function (event) {
           var index = chips.indexOf(chip);
@@ -1658,6 +1736,30 @@
       });
 
       select(chips[0].getAttribute('data-topic'), false);
+
+      /* "Begin an inquiry" inside a subject carries that subject into the
+         intake form as the inquiry is opened. */
+      Array.prototype.forEach.call(document.querySelectorAll('[data-subject]'), function (link) {
+        link.addEventListener('click', function () {
+          carry(link.getAttribute('data-subject'));
+        });
+      });
+
+      /* Changing the subject in the form keeps the note beside it accurate. */
+      if (subjectField) {
+        subjectField.addEventListener('change', function () {
+          var value = subjectField.value;
+          var chosen = value !== 'Not sure yet';
+          if (subjectHint) {
+            subjectHint.textContent = chosen ? 'Set to ' + value + '.' : hintDefault;
+          }
+          if (questionField) {
+            questionField.placeholder = chosen
+              ? 'What would you like to understand about ' + value.charAt(0).toLowerCase() + value.slice(1) + '?'
+              : questionDefault;
+          }
+        });
+      }
     })();
 
     /* ─────────────────────────────────────────────────────────────
