@@ -1010,8 +1010,169 @@
       opacity: 0.85;
     }
 
+    /* ── INSTITUTIONAL DISPLAY ──
+       Six institutional subjects, brought into the central environment.
+       The six sections are delivered in the page, one after another, and
+       the page script gathers them into the display below the monolith.
+       With scripting unavailable none of this appears and the page reads
+       exactly as it was written. */
+    .inst {
+      max-width: 780px;
+      margin: 20px auto 0;
+      text-align: left;
+      scroll-margin-top: 80px;
+    }
+
+    .inst-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .inst-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .inst-hint {
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .inst-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* Institutional subjects are plates, not pills. The pill belongs to the
+       nine personal subjects below, so the two never read as one set. */
+    .inst-tab {
+      display: block;
+      width: 100%;
+      min-height: 58px;
+      text-align: left;
+      padding: 12px 14px 12px 15px;
+      background: rgba(126, 178, 214, 0.035);
+      border: 1px solid var(--line);
+      border-left: 2px solid rgba(150, 196, 230, 0.24);
+      border-radius: 3px;
+      color: var(--text-mid);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .inst-tab:hover {
+      background: rgba(126, 190, 226, 0.09);
+      border-color: var(--line-lit);
+      color: var(--text);
+    }
+
+    .inst-tab[aria-expanded="true"] {
+      background: rgba(143, 227, 255, 0.12);
+      border-color: var(--line-lit);
+      border-left-color: var(--glow);
+      color: #e6f8ff;
+      box-shadow: 0 0 26px -12px rgba(143, 227, 255, 0.7);
+    }
+
+    .inst-display {
+      position: relative;
+      margin-top: 10px;
+      max-height: min(68vh, 620px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background:
+        linear-gradient(180deg, rgba(126, 190, 226, 0.10) 0%, rgba(11, 20, 30, 0.6) 46%, rgba(9, 16, 24, 0.5) 100%);
+      border: 1px solid var(--line-lit);
+      border-radius: 4px;
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+        0 0 34px -14px rgba(120, 200, 235, 0.3),
+        0 30px 90px -40px rgba(60, 150, 200, 0.45);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(150, 196, 230, 0.28) transparent;
+    }
+
+    .inst-display[hidden] { display: none; }
+
+    .inst-display:focus-visible {
+      outline: 2px solid var(--glow);
+      outline-offset: 2px;
+    }
+
+    .inst-display::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 12%; right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(180, 232, 255, 0.7), transparent);
+      pointer-events: none;
+    }
+
+    .inst-bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: rgba(8, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .inst-bar-title {
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .inst-close {
+      min-height: 36px;
+      padding: 7px 14px;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--text-mid);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .inst-close:hover { border-color: var(--line-lit); color: var(--text); }
+
+    /* The gathered sections keep their content and their order; only the
+       page-level spacing gives way to the display's own. */
+    .inst-display .inst-view { padding: 26px 28px 30px; }
+    .inst-display .inst-view .section-label { margin-bottom: 10px; }
+    .inst-display .inst-view .rule { margin-bottom: 18px; }
+    .inst-display .inst-view .section-heading { font-size: clamp(21px, 2.4vw, 27px); }
+    .inst-display .inst-view .section-body { font-size: 15px; line-height: 1.75; }
+    .inst-display .inst-view .panel { padding: 24px 22px 22px; }
+    .inst-display .inst-view .panel h3 { font-size: clamp(17px, 2vw, 20px); }
+    .inst-cta { margin-top: 26px; }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
+      .inst-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inst-display { max-height: min(72vh, 560px); }
       .svc-grid { grid-template-columns: 1fr; }
       .tier-grid { grid-template-columns: 1fr 1fr; }
       .pub-grid { grid-template-columns: 1fr; }
@@ -1035,6 +1196,11 @@
       .tile-sub { font-size: 9px; letter-spacing: 0.06em; }
       .tier-grid { grid-template-columns: 1fr; }
       .flow-grid { grid-template-columns: 1fr; }
+      .inst-hint { display: none; }
+      .inst-tab { font-size: 12px; min-height: 54px; padding: 11px 12px 11px 13px; }
+      .inst-bar { padding: 9px 14px; }
+      .inst-display .inst-view { padding: 22px 18px 26px; }
+      .inst-display .inst-view .panel { padding: 22px 18px 20px; }
       .panel { padding: 26px 20px 24px; }
       .field-row { grid-template-columns: 1fr; }
       .askbar { font-size: 13.5px; padding: 13px 18px; }
@@ -1050,6 +1216,10 @@
       .nav-link { font-size: 11.5px; }
       nav .btn-primary { padding: 8px 12px; font-size: 11.5px; }
       .chip { font-size: 12px; padding: 8px 13px; }
+      .inst-tabs { gap: 6px; }
+      .inst-tab { font-size: 11.5px; padding: 10px 10px 10px 11px; }
+      .inst-display { max-height: 70vh; }
+      .inst-bar-title { font-size: 9px; letter-spacing: 0.14em; }
       .tile { padding: 14px 6px 12px; }
       .tile-label { font-size: 11px; }
       .tile-sub { font-size: 8.5px; letter-spacing: 0.04em; }
@@ -1104,6 +1274,35 @@
         <p class="holo-claim">Understand the conditions.<br />Make informed decisions.</p>
         <div class="phrase-slot">
           <p class="phrase" id="phrase">Discover what kinds of rock and mineral occur where you live.</p>
+        </div>
+      </div>
+
+      <!-- INSTITUTIONAL DISPLAY
+           Six institutional subjects. Selecting one brings its information
+           into this environment instead of sending the visitor down the page.
+           The information itself is delivered below, one section after
+           another, and is gathered here when scripting is available. -->
+      <div class="inst" id="inst">
+        <div class="inst-head">
+          <p class="inst-label">Understand EarthFirst</p>
+          <p class="inst-hint">Select to bring it here</p>
+        </div>
+
+        <div class="inst-tabs" id="inst-tabs">
+          <button type="button" class="inst-tab" id="inst-btn-understand" aria-expanded="false" aria-controls="understand" data-view="understand">What you can learn</button>
+          <button type="button" class="inst-tab" id="inst-btn-services" aria-expanded="false" aria-controls="services" data-view="services">Three kinds of understanding</button>
+          <button type="button" class="inst-tab" id="inst-btn-boundary" aria-expanded="false" aria-controls="boundary" data-view="boundary">Public understanding and Paid Intelligence</button>
+          <button type="button" class="inst-tab" id="inst-btn-how" aria-expanded="false" aria-controls="how" data-view="how">What happens after you write</button>
+          <button type="button" class="inst-tab" id="inst-btn-engagements" aria-expanded="false" aria-controls="engagements" data-view="engagements">Engagements</button>
+          <button type="button" class="inst-tab" id="inst-btn-who" aria-expanded="false" aria-controls="who" data-view="who">Who we work with</button>
+        </div>
+
+        <div class="inst-display" id="inst-display" role="region" aria-label="Institutional information" tabindex="0" hidden>
+          <div class="inst-bar">
+            <p class="inst-bar-title" id="inst-bar-title">Understand EarthFirst</p>
+            <button type="button" class="inst-close" id="inst-close">Close</button>
+          </div>
+          <!-- the six institutional sections are gathered here by the page script -->
         </div>
       </div>
 
@@ -1880,6 +2079,120 @@
         var el = e.target.closest ? e.target.closest('[data-ef]') : null;
         if (el) { window.efEvent('offer_link', { source: el.getAttribute('data-ef') }); }
       });
+    })();
+  </script>
+
+  <script>
+    /* ─────────────────────────────────────────────────────────────
+       Institutional display.
+
+       The six institutional sections are delivered in the page, one
+       after another. When this runs they are gathered into the display
+       beneath the monolith, so the information comes to the visitor
+       instead of the visitor travelling down the page. With scripting
+       unavailable nothing here runs and the page reads as it was.
+       ───────────────────────────────────────────────────────────── */
+    (function () {
+      var plate = document.getElementById('inst');
+      var display = document.getElementById('inst-display');
+      var title = document.getElementById('inst-bar-title');
+      var closeBtn = document.getElementById('inst-close');
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.inst-tab'));
+      if (!plate || !display || !tabs.length) { return; }
+
+      var TITLES = {};
+      var sections = {};
+      var current = null;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      tabs.forEach(function (tab) {
+        var key = tab.getAttribute('data-view');
+        var section = document.getElementById(key);
+        if (!section) { return; }
+
+        TITLES[key] = tab.textContent.replace(/\s+/g, ' ').trim();
+        section.classList.add('inst-view');
+        section.classList.remove('band');
+        display.appendChild(section);
+        sections[key] = section;
+
+        /* Direct access to Intake from the information that warrants it.
+           The subject view carries its own, subject-specific links. */
+        if (key !== 'understand') {
+          var cta = document.createElement('p');
+          cta.className = 'inst-cta';
+          var link = document.createElement('a');
+          link.className = 'btn-quiet';
+          link.href = '#intake';
+          link.setAttribute('data-ef', 'inst_inquiry_' + key);
+          link.textContent = 'Begin an inquiry →';
+          cta.appendChild(link);
+          section.appendChild(cta);
+        }
+      });
+
+      function render() {
+        tabs.forEach(function (tab) {
+          var on = tab.getAttribute('data-view') === current;
+          tab.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
+        Object.keys(sections).forEach(function (key) {
+          sections[key].hidden = key !== current;
+        });
+        display.hidden = !current;
+        if (current) {
+          title.textContent = TITLES[current] || 'Understand EarthFirst';
+          display.scrollTop = 0;
+        }
+      }
+
+      function open(key, bring) {
+        if (!sections[key]) { return; }
+        current = key;
+        render();
+        if (bring) {
+          var box = plate.getBoundingClientRect();
+          if (box.top < 64 || box.top > window.innerHeight * 0.5) {
+            plate.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        }
+        if (window.efEvent) { window.efEvent('institution_opened', { view: key }); }
+      }
+
+      function dismiss() {
+        var last = current;
+        current = null;
+        render();
+        tabs.forEach(function (tab) {
+          if (tab.getAttribute('data-view') === last) { tab.focus({ preventScroll: true }); }
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-view');
+          if (current === key) { dismiss(); } else { open(key, false); }
+        });
+      });
+
+      if (closeBtn) { closeBtn.addEventListener('click', dismiss); }
+
+      display.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && current) {
+          event.preventDefault();
+          dismiss();
+        }
+      });
+
+      /* Choosing a personal subject brings that subject's explanation into
+         the display, so the answer appears where the question was asked. */
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-topic]'), function (chip) {
+        chip.addEventListener('click', function () {
+          if (current !== 'understand') { open('understand', true); }
+        });
+      });
+
+      render();
     })();
   </script>
 
