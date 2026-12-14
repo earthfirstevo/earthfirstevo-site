@@ -400,8 +400,8 @@
     /* ── TILES ── */
     .tiles {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
       max-width: 780px;
       margin: 30px auto 0;
     }
@@ -843,6 +843,45 @@
     }
     .live-cta { margin-top: 26px; }
 
+    /* ── TYCOON BAND ──
+       The fourth entrance. It presents the product and the terms, then hands
+       the visitor to the game's own page. Nothing here runs the game or takes
+       a payment: the game is a separate application at its own address. */
+    #tycoon {
+      background:
+        radial-gradient(90% 120% at 50% 120%, rgba(96, 158, 196, 0.10) 0%, rgba(96, 158, 196, 0) 70%),
+        rgba(6, 11, 17, 0.55);
+      text-align: center;
+    }
+
+    .tycoon-inner { max-width: 680px; margin: 0 auto; }
+    .tycoon-inner .section-body { margin: 0 auto; }
+
+    .tycoon-price {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--text-mid);
+      margin-top: 18px;
+    }
+    .tycoon-price strong { font-weight: 500; font-size: 26px; color: var(--glow); margin-right: 4px; }
+
+    .tycoon-terms {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .tycoon-cta { margin-top: 22px; }
+
+    .tycoon-access {
+      text-transform: none;
+      letter-spacing: 0.01em;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
     /* ── INTAKE ── */
     #intake { background: rgba(8, 17, 26, 0.55); }
 
@@ -1190,7 +1229,7 @@
       section { padding: 64px 20px; }
       #entrance { padding: 112px 20px 56px; min-height: auto; }
       .holo { padding: 34px 22px 30px; }
-      .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .tile { padding: 16px 8px 14px; gap: 6px; }
       .tile-label { font-size: 12px; }
       .tile-sub { font-size: 9px; letter-spacing: 0.06em; }
@@ -1252,6 +1291,7 @@
     <div class="nav-right">
       <a href="/publications/" class="nav-link" data-ef="nav_publications">Publications</a>
       <a href="/live/" class="nav-link" data-ef="nav_live">Live</a>
+      <a href="/tycoon/" class="nav-link" data-ef="nav_tycoon">Tycoon</a>
       <a href="#intake" class="btn-primary" data-ef="nav_intake"><span class="cta-long">What are you trying to understand?</span><span class="cta-short">Understand</span></a>
     </div>
   </nav>
@@ -1321,6 +1361,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 16.5a6.4 6.4 0 000-9"/><path d="M4.6 4.6a10.4 10.4 0 000 14.8M19.4 19.4a10.4 10.4 0 000-14.8"/></svg>
           <span class="tile-label">Live</span>
           <span class="tile-sub">Hangout / Broadcast</span>
+        </a>
+        <a href="/tycoon/" class="tile" data-ef="tile_tycoon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
+          <span class="tile-label">Tycoon</span>
+          <span class="tile-sub">Purchase / Access</span>
         </a>
       </div>
 
@@ -1701,6 +1746,19 @@
     </div>
   </section>
 
+  <!-- TYCOON -->
+  <section id="tycoon" class="band">
+    <div class="tycoon-inner">
+      <p class="section-label">EarthFirst Tycoon</p>
+      <h2 class="section-heading">Firstland.</h2>
+      <p class="section-body">A patch of ground, the slope above it, and a production day that has to leave the yard. The conditions belong to the world. The decisions are yours.</p>
+      <p class="tycoon-price"><strong>$20</strong> once</p>
+      <p class="tycoon-terms">Ordinary updates included · No subscription · No microtransactions · No customer account</p>
+      <a href="/tycoon/" class="btn-primary tycoon-cta" data-ef="nav_tycoon_cta">EarthFirst Tycoon — Purchase or Access</a>
+      <p class="tycoon-terms tycoon-access">Bought it already? <a class="inline-link" href="#intake" data-subject="tycoon" data-ef="tycoon_access_intake">Get access →</a></p>
+    </div>
+  </section>
+
   <!-- INTAKE -->
   <section id="intake" class="band">
     <div class="intake-inner">
@@ -1743,6 +1801,7 @@
               <option value="Water">Water</option>
               <option value="Your operation">Your operation</option>
               <option value="Your region">Your region</option>
+              <option value="EarthFirst Tycoon — purchase or access">EarthFirst Tycoon — purchase or access</option>
             </select>
             <p class="hint" id="subject-hint">Choose the subject your question is about. If you selected one above, it is already set here.</p>
           </div>
@@ -1752,7 +1811,7 @@
         <div class="q-block">
           <p class="q-num">Question 1</p>
           <div class="form-group" style="margin-bottom: 0;">
-            <label for="understanding">What are you trying to understand?</label>
+            <label for="understanding" id="label-understanding">What are you trying to understand?</label>
             <textarea
               id="understanding"
               name="1_what_are_you_trying_to_understand"
@@ -1766,7 +1825,7 @@
         <div class="q-block">
           <p class="q-num">Question 2</p>
           <div class="form-group" style="margin-bottom: 0;">
-            <label for="about_place">Is this about a specific place?</label>
+            <label for="about_place" id="label-about_place">Is this about a specific place?</label>
             <div class="radio-row" role="radiogroup" aria-labelledby="about_place">
               <label class="radio-opt"><input type="radio" name="2_is_this_about_a_specific_place" value="Yes" required /> Yes</label>
               <label class="radio-opt"><input type="radio" name="2_is_this_about_a_specific_place" value="No" /> No</label>
@@ -1779,14 +1838,14 @@
         <div class="q-block">
           <p class="q-num">Question 3</p>
           <div class="form-group" style="margin-bottom: 0;">
-            <label for="location">Where, if applicable?</label>
+            <label for="location" id="label-location">Where, if applicable?</label>
             <input
               type="text"
               id="location"
               name="3_where_if_applicable"
               placeholder="Street address, town, or property name"
             />
-            <p class="hint">Leave blank if your question is not about a place. A location does not by itself determine the service.</p>
+            <p class="hint" id="hint-location">Leave blank if your question is not about a place. A location does not by itself determine the service.</p>
           </div>
         </div>
 
@@ -1794,7 +1853,7 @@
         <div class="q-block">
           <p class="q-num">Question 4</p>
           <div class="form-group" style="margin-bottom: 0;">
-            <label for="decision">What decision are you trying to make?</label>
+            <label for="decision" id="label-decision">What decision are you trying to make?</label>
             <textarea
               id="decision"
               name="4_what_decision_are_you_trying_to_make"
@@ -1840,7 +1899,7 @@
 
         <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 30px;">Send →</button>
 
-        <p class="form-note">We use this only to respond to your inquiry. EarthFirst does not hold evidence everywhere: where we hold none bearing on your question, we will tell you.</p>
+        <p class="form-note" id="form-note">We use this only to respond to your inquiry. EarthFirst does not hold evidence everywhere: where we hold none bearing on your question, we will tell you.</p>
       </form>
     </div>
   </section>
@@ -1851,7 +1910,7 @@
   <footer>
     <a href="#" class="footer-wordmark">EarthFirst <span>Evo</span></a>
     <div class="footer-right">
-      <a href="mailto:contact@earthfirstevo.com">contact@earthfirstevo.com</a> · <a href="/publications/">Publications</a> · <a href="/live/">Live</a><br />
+      <a href="mailto:contact@earthfirstevo.com">contact@earthfirstevo.com</a> · <a href="/publications/">Publications</a> · <a href="/live/">Live</a> · <a href="/tycoon/">Tycoon</a><br />
       <span>© 2026 EarthFirst. All rights reserved.</span>
       <span class="privacy-line">This site records aggregate page events only. No cookies, no individual tracking, no cross-site identification.</span>
     </div>
@@ -1875,7 +1934,8 @@
         space: 'Space',
         water: 'Water',
         operation: 'Your operation',
-        region: 'Your region'
+        region: 'Your region',
+        tycoon: 'EarthFirst Tycoon — purchase or access'
       };
 
       var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-topic]'));
@@ -1891,13 +1951,68 @@
       var hintDefault = subjectHint ? subjectHint.textContent : '';
       var questionDefault = questionField ? questionField.placeholder : '';
 
+      /* A purchase or access question is a support question, not a question
+         about a place. Choosing it re-words the four questions so the form asks
+         what a person helping with a purchase actually needs to know. */
+      var SUPPORT_SUBJECT = 'EarthFirst Tycoon — purchase or access';
+
+      var fields = {
+        q1: document.getElementById('label-understanding'),
+        q2: document.getElementById('label-about_place'),
+        q3: document.getElementById('label-location'),
+        q3field: document.getElementById('location'),
+        q3hint: document.getElementById('hint-location'),
+        q4: document.getElementById('label-decision'),
+        q4field: document.getElementById('decision'),
+        note: document.getElementById('form-note')
+      };
+
+      var SUBJECT_COPY = {
+        q1: 'What are you trying to understand?',
+        q1ph: questionDefault,
+        q2: 'Is this about a specific place?',
+        q3: 'Where, if applicable?',
+        q3ph: 'Street address, town, or property name',
+        q3hint: 'Leave blank if your question is not about a place. A location does not by itself determine the service.',
+        q4: 'What decision are you trying to make?',
+        q4ph: 'The decision in front of you, and when you need to make it.',
+        note: 'We use this only to respond to your inquiry. EarthFirst does not hold evidence everywhere: where we hold none bearing on your question, we will tell you.'
+      };
+
+      var SUPPORT_COPY = {
+        q1: 'What do you need help with?',
+        q1ph: 'Buying it, opening it again on another browser, a receipt that has not arrived, or something inside the game.',
+        q2: 'Have you already bought Tycoon?',
+        q3: 'Which email address did you use at checkout?',
+        q3ph: 'you@example.com',
+        q3hint: 'A purchase is found by the address you gave at checkout. Leave blank if you have not bought it.',
+        q4: 'What happened, and what have you already tried?',
+        q4ph: 'The message you saw, and whether the link in your receipt opened on another browser.',
+        note: 'Tycoon is its own application. We can help with a purchase, a receipt or access. Your progress is saved in the browser you play in, so we cannot see or restore a save.'
+      };
+
+      function setCopy(copy, hint) {
+        if (fields.q1) { fields.q1.textContent = copy.q1; }
+        if (questionField) { questionField.placeholder = copy.q1ph; }
+        if (fields.q2) { fields.q2.textContent = copy.q2; }
+        if (fields.q3) { fields.q3.textContent = copy.q3; }
+        if (fields.q3field) { fields.q3field.placeholder = copy.q3ph; }
+        if (fields.q3hint) { fields.q3hint.textContent = copy.q3hint; }
+        if (fields.q4) { fields.q4.textContent = copy.q4; }
+        if (fields.q4field) { fields.q4field.placeholder = copy.q4ph; }
+        if (fields.note) { fields.note.textContent = copy.note; }
+        if (subjectHint) { subjectHint.textContent = hint; }
+      }
+
       function carry(topic) {
         var label = SUBJECTS[topic];
         if (!label) { return; }
         if (subjectField) { subjectField.value = label; }
-        if (subjectHint) {
-          subjectHint.textContent = 'Carried from the subject you selected above: ' + label + '. Change it here if your question is about something else.';
+        if (topic === 'tycoon') {
+          setCopy(SUPPORT_COPY, 'Tycoon has its own purchase and access. Tell us what you need and a person will look at it.');
+          return;
         }
+        setCopy(SUBJECT_COPY, 'Carried from the subject you selected above: ' + label + '. Change it here if your question is about something else.');
         if (questionField) {
           questionField.placeholder = 'What would you like to understand about ' + label.charAt(0).toLowerCase() + label.slice(1) + '?';
         }
@@ -1948,10 +2063,16 @@
       if (subjectField) {
         subjectField.addEventListener('change', function () {
           var value = subjectField.value;
+          var support = value === SUPPORT_SUBJECT;
           var chosen = value !== 'Not sure yet';
-          if (subjectHint) {
-            subjectHint.textContent = chosen ? 'Set to ' + value + '.' : hintDefault;
+
+          if (support) {
+            setCopy(SUPPORT_COPY, 'Tycoon has its own purchase and access. Tell us what you need and a person will look at it.');
+            return;
           }
+
+          setCopy(SUBJECT_COPY, chosen ? 'Set to ' + value + '.' : hintDefault);
+
           if (questionField) {
             questionField.placeholder = chosen
               ? 'What would you like to understand about ' + value.charAt(0).toLowerCase() + value.slice(1) + '?'
