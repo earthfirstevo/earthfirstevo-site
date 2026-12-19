@@ -95,9 +95,21 @@
   </url>
 
   <url>
+    <loc>https://www.earthfirstevo.com/publications/readings/ecological-thresholds-of-atmospheric-nitrogen-deposition.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://www.earthfirstevo.com/tycoon/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/readings/the-mechanics-of-irreversible-land-subsidence-from-groundwater-overdraft.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
   </url>
 
 </urlset>
