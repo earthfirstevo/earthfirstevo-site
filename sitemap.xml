@@ -111,16 +111,29 @@
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
-<url>
-  <loc>https://www.earthfirstevo.com/publications/weekly/issue-002-bulletin.html</loc>
-  <lastmod>2026-12-27</lastmod>
-</url>
-<url>
-  <loc>https://www.earthfirstevo.com/publications/weekly/issue-002.pdf</loc>
-  <lastmod>2026-12-27</lastmod>
-</url>
-<url>
-  <loc>https://www.earthfirstevo.com/publications/weekly/issue-002-bulletin.pdf</loc>
-  <lastmod>2026-12-27</lastmod>
-</url>
+
+  <!-- EarthFirst Weekly, Issue 002. The issue's canonical address is the landing
+       page; the three distribution files are listed so each is discoverable on
+       its own. All four were verified live on 27 December 2026. -->
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/weekly/issue-002.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/weekly/issue-002-bulletin.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/weekly/issue-002.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/weekly/issue-002-bulletin.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+
 </urlset>
