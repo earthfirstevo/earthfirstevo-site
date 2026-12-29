@@ -112,6 +112,12 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/readings/amazon-drought-weakened-rainforest-soils-uptake-of-atmospheric-isoprene.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+
   <!-- EarthFirst Weekly, Issue 002. The issue's canonical address is the landing
        page; the three distribution files are listed so each is discoverable on
        its own. All four were verified live on 27 December 2026. -->
