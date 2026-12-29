@@ -9,6 +9,16 @@
       "source": "/illustrative-deliverable",
       "destination": "/illustrative-deliverable/",
       "permanent": true
+    },
+    {
+      "source": "/publications/readings/",
+      "destination": "/publications/",
+      "permanent": true
+    },
+    {
+      "source": "/publications/readings",
+      "destination": "/publications/",
+      "permanent": true
     }
   ],
   "headers": [
