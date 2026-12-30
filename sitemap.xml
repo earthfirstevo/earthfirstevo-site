@@ -142,4 +142,13 @@
     <lastmod>2026-12-27</lastmod>
   </url>
 
+  <!-- Reading, authorized for website publication 30 December 2026.
+       Listed when its page was prepared. It is not reported as live until its
+       canonical address has been fetched and confirmed to serve this version. -->
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/readings/why-ocean-phosphorus-availability-is-changing-differently-from-nitrogen-availabi.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>
