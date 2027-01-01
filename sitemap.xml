@@ -151,4 +151,13 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Reading, authorized for website publication 31 December 2026.
+       Listed when its page was prepared. It is not reported as live until its
+       canonical address has been fetched and confirmed to serve this version. -->
+  <url>
+    <loc>https://www.earthfirstevo.com/publications/readings/southern-ocean-phytoplankton-respond-differently-to-marine-heatwaves-and-cold-sp.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>
